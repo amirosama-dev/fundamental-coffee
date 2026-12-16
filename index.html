@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundamental Coffee Supply Co. — Egyptian Espresso</title>
+<meta name="description" content="كيسين قهوة اسبريسو محمّصين طازج في القاهرة: Egyptian Espresso و Blonde Roast، ومع كل كيس كارت تحضير مختوم بالشمع.">
+<meta name="theme-color" content="#070D11">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="site" dir="rtl" lang="ar" data-lang="ar" data-bind="dir:dir;lang:lang;data-lang:lang">
+<canvas id="embers" aria-hidden="true"></canvas>
+<svg class="grain" aria-hidden="true"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#gr)"></rect></svg>
+<div class="bar" aria-hidden="true"><i></i></div>
+<div class="ring" aria-hidden="true"></div>
+<div class="pre" aria-hidden="true"><img src="images/logo_light.png" alt=""><span class="num pre-n">00</span></div>
+
+<header class="nav"><div class="wrap">
+<nav class="nav-in" aria-label="التنقل الرئيسي" data-bind="aria-label:t.navLabel">
+<a class="nav-logo" href="#hero" data-on="click:go"><img src="images/logo_light.png" alt="Fundamental"></a>
+<ul class="nav-links">
+<li><a href="#story" data-on="click:go"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M9 3C7 1.400 4 1.200 1 1.600V13c3-.4 6-.2 8 1.400 2-1.600 5-1.800 8-1.400V1.600C14 1.200 11 1.400 9 3zM9 3v11.400"></path></svg><span><span class="ar">قصتي</span><span class="en">My story</span></span></a></li>
+<li><a href="#product" data-on="click:go"><span class="ar">المنتجات</span><span class="en">Products</span></a></li>
+<li><a href="#roast" data-on="click:go"><span class="ar">التحميص</span><span class="en">The roast</span></a></li>
+<li><a href="#usp" data-on="click:go"><span class="ar">ليه إحنا</span><span class="en">Why us</span></a></li>
+</ul>
+<div class="nav-end">
+<button class="lang" type="button" data-on="click:toggleLang"><span class="ar lat" lang="en">EN</span><span class="en" lang="ar">عربي</span></button>
+<button class="pill" type="button" data-on="click:openCart"><span class="ar">اطلب الآن</span><span class="en">Order now</span><span class="lat">(<span data-text="qty">0</span>)</span></button>
+<button class="burger" type="button" aria-label="القائمة" aria-expanded="false" data-bind="aria-label:t.menu;aria-expanded:menuOpen" data-on="click:toggleMenu"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#E5CFA9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M1 2h20M1 12h20"></path></svg></button>
+</div>
+</nav>
+<ul class="mobile-menu" data-bind="class:menuCls">
+<li><a href="#story" data-on="click:go"><span class="ar">قصتي</span><span class="en">My story</span></a></li>
+<li><a href="#product" data-on="click:go"><span class="ar">المنتجات</span><span class="en">Products</span></a></li>
+<li><a href="#roast" data-on="click:go"><span class="ar">التحميص</span><span class="en">The roast</span></a></li>
+<li><a href="#usp" data-on="click:go"><span class="ar">ليه إحنا</span><span class="en">Why us</span></a></li>
+</ul>
+</div></header>
+
+<main>
+<section id="hero" class="sec">
+<div class="ghost" aria-hidden="true">FUNDAMENTAL</div>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="kick">COFFEE MASTER EDITION • CAIRO</span>
+<h1 class="disp"><span><span class="ar">أصل الاسبريسو.</span><span class="en">Espresso’s origin.</span></span><span class="g"><span class="ar">كيسين على مزاجك.</span><span class="en"><em>Two bags, your mood.</em></span></span></h1>
+<p class="hero-sub"><span class="ar"><bdi>Egyptian Espresso</bdi> و <bdi>Blonde Roast</bdi> بخبرة <bdi>Coffee Master</bdi> سابق في ستارباكس — محمّصين طازج في القاهرة بـ 400 جنيه للكيس، ومع كل كيس كارت تحضير مختوم بالشمع على مقاس ماكينتك.</span><span class="en">Egyptian Espresso and Blonde Roast, by a former Starbucks Coffee Master. Roasted fresh in Cairo, 400 EGP a bag, each with a sealed brew card cut to your exact machine.</span></p>
+<div class="cta">
+<a class="btn btn-gold" href="#product" data-on="click:go"><span class="ar">اختار كيسك — 400 ج ←</span><span class="en">Choose your bag — 400 EGP →</span></a>
+<a class="btn btn-ghost" href="#roast" data-on="click:go"><span class="ar">شوف رحلة التحميص ↓</span><span class="en">Watch the roast ↓</span></a>
+</div>
+</div>
+<div class="stage3d">
+<div class="glow aura"></div>
+<div class="bag-shadow"></div>
+<div class="duo"><div class="duo-tilt"><div class="b3"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-39px); filter: brightness(0.48)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-36px); filter: brightness(0.52)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-33px); filter: brightness(0.56)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-30px); filter: brightness(0.60)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-27px); filter: brightness(0.64)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-24px); filter: brightness(0.68)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-21px); filter: brightness(0.72)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-18px); filter: brightness(0.76)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-15px); filter: brightness(0.80)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-12px); filter: brightness(0.84)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-9px); filter: brightness(0.88)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-6px); filter: brightness(0.92)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-3px); filter: brightness(0.96)"><img class="face" src="images/bag_blonde.png" alt="كيس Fundamental Blonde Roast وزن 250 جم" data-bind="alt:t.bloAlt"><span class="shine" aria-hidden="true"><i></i></span></div><div class="b3"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-39px); filter: brightness(0.48)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-36px); filter: brightness(0.52)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-33px); filter: brightness(0.56)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-30px); filter: brightness(0.60)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-27px); filter: brightness(0.64)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-24px); filter: brightness(0.68)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-21px); filter: brightness(0.72)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-18px); filter: brightness(0.76)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-15px); filter: brightness(0.80)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-12px); filter: brightness(0.84)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-9px); filter: brightness(0.88)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-6px); filter: brightness(0.92)"><img class="slab" src="images/bag_side.png" alt="" style="transform: translateZ(-3px); filter: brightness(0.96)"><img class="face" src="images/bag_cutout.png" alt="كيس Fundamental Egyptian Espresso وزن 250 جم" data-bind="alt:t.espAlt"><span class="shine" aria-hidden="true"><i></i></span></div></div></div>
+<div class="hb" aria-hidden="true"><img src="images/bean_dark.png" alt=""></div>
+<div class="hb" aria-hidden="true"><img src="images/bean_medium.png" alt=""></div>
+<div class="hb" aria-hidden="true"><img src="images/bean_blonde.png" alt=""></div>
+<div class="hb" aria-hidden="true"><img src="images/bean_medium.png" alt=""></div>
+<div class="hb" aria-hidden="true"><img src="images/bean_dark.png" alt=""></div>
+</div>
+</div>
+</section>
+
+<section id="story" class="sec" aria-label="قصتي" data-bind="aria-label:t.story">
+<div class="wrap">
+<div class="story-box"><p class="story-text ar"><span class="story-word">«اشتغلت</span> <span class="story-word">في</span> <span class="story-word">ستارباكس</span> <span class="story-word">وبقيت</span> <span class="story-word hi">Coffee</span> <span class="story-word hi">Master…</span> <span class="story-word">ولما</span> <span class="story-word">عينك</span> <span class="story-word">تتعود</span> <span class="story-word">على</span> <span class="story-word">معايير</span> <span class="story-word">الاسبريسو</span> <span class="story-word">الصح،</span> <span class="story-word">مبقتش</span> <span class="story-word">تعرف</span> <span class="story-word">تشرب</span> <span class="story-word">أي</span> <span class="story-word">حاجة.</span> <span class="story-word">برّه</span> <span class="story-word">الشغل،</span> <span class="story-word">جرّبت</span> <span class="story-word">كل</span> <span class="story-word">اللي</span> <span class="story-word">في</span> <span class="story-word">السوق</span> <span class="story-word">—</span> <span class="story-word">ولا</span> <span class="story-word">نوع</span> <span class="story-word">ظبط</span> <span class="story-word">دماغي.</span> <span class="story-word">فقررت</span> <span class="story-word">أعمل</span> <span class="story-word hi">Fundamental</span><span class="story-word">:</span> <span class="story-word">كيسين</span> <span class="story-word">بس،</span> <span class="story-word">بخلطتي</span> <span class="story-word">وحنكة</span> <span class="story-word">التحميص</span> <span class="story-word">اللي</span> <span class="story-word">اتربّيت</span> <span class="story-word">عليها…</span> <span class="story-word">بس</span> <span class="story-word">محمّصين</span> <span class="story-word">طازج</span> <span class="story-word">هنا</span> <span class="story-word">في</span> <span class="story-word">مصر.»</span></p><p class="story-text en"><span class="story-word">“I</span> <span class="story-word">worked</span> <span class="story-word">at</span> <span class="story-word">Starbucks</span> <span class="story-word">and</span> <span class="story-word">became</span> <span class="story-word">a</span> <span class="story-word hi">Coffee</span> <span class="story-word hi">Master…</span> <span class="story-word">and</span> <span class="story-word">once</span> <span class="story-word">your</span> <span class="story-word">eye</span> <span class="story-word">gets</span> <span class="story-word">used</span> <span class="story-word">to</span> <span class="story-word">what</span> <span class="story-word">espresso</span> <span class="story-word">should</span> <span class="story-word">be,</span> <span class="story-word">you</span> <span class="story-word">can’t</span> <span class="story-word">drink</span> <span class="story-word">just</span> <span class="story-word">anything.</span> <span class="story-word">Off</span> <span class="story-word">shift,</span> <span class="story-word">I</span> <span class="story-word">tried</span> <span class="story-word">everything</span> <span class="story-word">on</span> <span class="story-word">the</span> <span class="story-word">market</span> <span class="story-word">—</span> <span class="story-word">nothing</span> <span class="story-word">hit</span> <span class="story-word">right.</span> <span class="story-word">So</span> <span class="story-word">I</span> <span class="story-word">made</span> <span class="story-word hi">Fundamental</span><span class="story-word">:</span> <span class="story-word">two</span> <span class="story-word">bags</span> <span class="story-word">only,</span> <span class="story-word">my</span> <span class="story-word">blends,</span> <span class="story-word">with</span> <span class="story-word">the</span> <span class="story-word">roasting</span> <span class="story-word">craft</span> <span class="story-word">I</span> <span class="story-word">grew</span> <span class="story-word">up</span> <span class="story-word">on…</span> <span class="story-word">but</span> <span class="story-word">roasted</span> <span class="story-word">fresh,</span> <span class="story-word">here</span> <span class="story-word">in</span> <span class="story-word">Egypt.”</span></p></div>
+<div class="sig"><img src="images/ibex_emblem.png" alt=""><p><span class="ar"><b>أمير — <bdi>Amir</bdi></b><br><span class="mute">مؤسس <bdi>Fundamental</bdi> • <bdi>Coffee Master</bdi> سابق في ستارباكس</span></span><span class="en"><b>Amir — أمير</b><br><span class="mute">Founder of Fundamental • Former Starbucks Coffee Master</span></span></p></div>
+<div class="facts">
+<div><span class="num">02</span><span class="ar">كيسين بس بدون تشتيت</span><span class="en">Two bags, zero distraction</span></div>
+<div><span class="num">92.2%</span><span class="ar">من واردات مصر بن أخضر</span><span class="en">of Egypt’s coffee imports arrive green</span></div>
+<div><span class="num">¼ Price</span><span class="ar">بربع سعر المستورد</span><span class="en">A quarter of the imported price</span></div>
+</div>
+</div>
+</section>
+
+<section id="product" class="sec">
+<div class="wrap phead rv-g">
+<h2 class="disp"><span><span class="ar">كيسين بس.</span><span class="en">Only two bags.</span></span><span class="g"><span class="ar">مش هتحتاج بديل عنهم.</span><span class="en"><em>You won’t need another.</em></span></span></h2>
+<p class="lead"><span class="ar">ما رضيناش نزحم الدنيا ونعمل كذا منتج. ركّزنا كل خبرتنا في كيسين مثاليين — لو جرّبتهم مرة مش هتدور تاني.</span><span class="en">We refused to crowd the shelf. Everything we know went into two ideal bags. Try them once and you’ll stop looking.</span></p>
+</div>
+<div class="wrap two prow">
+<div class="spot"><div class="glow"></div><div class="floor"></div><img class="pbag" src="images/bag_cutout.png" alt="كيس Fundamental Egyptian Espresso وزن 250 جم" data-bind="alt:t.espAlt"></div>
+<div class="rv-g">
+<h3 class="disp pname" dir="ltr">Egyptian Espresso</h3>
+<p class="lead"><span class="ar">للي بيحب الاسبريسو تقيل: قوة وحلاوة من غير حرق.</span><span class="en">For those who like it heavy: strength and sweetness, never burnt.</span></p>
+<dl class="specs">
+<div><dt><span class="ar">المصدر</span><span class="en">Origin</span></dt><dd><span class="ar">إثيوبيا • <bdi>Washed</bdi></span><span class="en">Ethiopia • Washed</span></dd></div>
+<div><dt><span class="ar">التحميص</span><span class="en">Roast</span></dt><dd><bdi>Medium-Dark</bdi></dd></div>
+<div><dt><span class="ar">الإيحاءات</span><span class="en">Notes</span></dt><dd><span class="ar">شوكولاتة • كراميل • مكسرات</span><span class="en">Chocolate • Caramel • Nuts</span></dd></div>
+<div><dt><span class="ar">الوزن</span><span class="en">Weight</span></dt><dd><span class="ar">250 جم (~16 كوب)</span><span class="en">250 g (~16 cups)</span></dd></div>
+</dl>
+<div class="buy">
+<p class="price"><span class="num">400</span><span><span class="ar">جنيه</span><span class="en">EGP</span></span></p>
+<button class="btn btn-gold" type="button" data-on="click:addEsp"><span class="ar">أضف الكيس للسلة ←</span><span class="en">Add the bag to cart →</span></button>
+</div>
+</div>
+</div>
+<div class="wrap two prow rev">
+<div class="spot"><div class="glow"></div><div class="floor"></div><img class="pbag" src="images/bag_blonde.png" alt="كيس Fundamental Blonde Roast وزن 250 جم" data-bind="alt:t.bloAlt"></div>
+<div class="rv-g">
+<h3 class="disp pname" dir="ltr">Blonde Roast</h3>
+<p class="lead"><span class="ar">للي بيحبها أخف: ناعمة، فاكهة وحلاوة، من غير مرارة.</span><span class="en">For those who like it lighter: soft, fruity and sweet, no bitterness.</span></p>
+<dl class="specs">
+<div><dt><span class="ar">المعالجة</span><span class="en">Process</span></dt><dd><bdi>Washed Wet</bdi></dd></div>
+<div><dt><span class="ar">التحميص</span><span class="en">Roast</span></dt><dd><bdi>Blonde</bdi></dd></div>
+<div><dt><span class="ar">الإيحاءات</span><span class="en">Notes</span></dt><dd><span class="ar">فواكه • حلاوة</span><span class="en">Fruit • Sweet</span></dd></div>
+<div><dt><span class="ar">الوزن</span><span class="en">Weight</span></dt><dd><span class="ar">250 جم (~16 كوب)</span><span class="en">250 g (~16 cups)</span></dd></div>
+</dl>
+<div class="buy">
+<p class="price"><span class="num">400</span><span><span class="ar">جنيه</span><span class="en">EGP</span></span></p>
+<button class="btn btn-gold" type="button" data-on="click:addBlo"><span class="ar">أضف الكيس للسلة ←</span><span class="en">Add the bag to cart →</span></button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="usp" class="sec">
+<div class="ustage"><div class="wrap two">
+<div class="utext">
+<h2 class="disp"><span class="ar">مع كل كيس<br><span class="g">كارت تحضير مختوم بالشمع.</span></span><span class="en">In every bag,<br><em class="g">a wax-sealed brew card.</em></span></h2>
+<p class="uline"><span class="ar">هنسألك بتحضّر البن إزاي.</span><span class="en">We’ll ask how you brew.</span></p>
+<p class="uline"><span class="ar">ونكتبلك الطحنة والكمية والوقت المناسبين للتحضير.</span><span class="en">Then write down the grind, dose and time that suit it.</span></p>
+<p class="uline"><span class="ar">افتحه في البيت، وامشي معاه خطوة بخطوة.</span><span class="en">Open it at home and follow it, step by step.</span></p>
+<div class="uact"><div class="seg pick" role="group" aria-label="اختار الكيس" data-bind="aria-label:t.pickBag"><button type="button" class="on" aria-pressed="true" data-bind="class:kEsp;aria-pressed:isEsp" data-on="click:pickEsp"><bdi>Egyptian Espresso</bdi></button><button type="button" class="" aria-pressed="false" data-bind="class:kBlo;aria-pressed:isBlo" data-on="click:pickBlo"><bdi>Blonde Roast</bdi></button></div>
+<button class="btn btn-gold" type="button" data-on="click:addWithCard"><span class="ar">أضف الكيس + كارت التحضير ←</span><span class="en">Add the bag + brew card →</span></button></div>
+</div>
+<div class="env-stage"><div class="glow"></div>
+<div class="env-tilt"><div class="env">
+<div class="e-back"></div>
+<div class="e-card">
+<img src="images/logo_dark.png" alt="Fundamental">
+<b class="e-bag" dir="ltr"><span data-text="bagLabel">Egyptian Espresso</span></b>
+<div class="e-lines"><div><span><span class="ar">الطحنة</span><span class="en">Grind</span></span><i></i></div><div><span><span class="ar">الكمية</span><span class="en">Dose</span></span><i></i></div><div><span><span class="ar">الوقت</span><span class="en">Time</span></span><i></i></div></div>
+<div class="sheen" aria-hidden="true"><i></i></div>
+</div>
+<svg class="e-front" viewBox="0 0 520 330" aria-hidden="true"><defs><linearGradient id="ef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2E39"></stop><stop offset="1" stop-color="#0C161C"></stop></linearGradient><linearGradient id="es" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14232C"></stop><stop offset="1" stop-color="#1A2B36"></stop></linearGradient></defs><path d="M0 0L262 178L0 330Z" fill="url(#es)"></path><path d="M520 0L258 178L520 330Z" fill="#12202A"></path><path d="M0 322Q0 330 8 330H512Q520 330 520 322L282 158Q260 143 238 158Z" fill="url(#ef)"></path><path d="M2 321L239 159Q260 145 281 159L518 321" fill="none" stroke="rgba(229,207,169,.26)"></path></svg>
+<div class="e-flap">
+<svg class="f-out" viewBox="0 0 520 214" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A414F"></stop><stop offset="1" stop-color="#152530"></stop></linearGradient></defs><path d="M0 8Q0 0 8 0H512Q520 0 520 8L276 200Q260 212 244 200Z" fill="url(#fl)"></path><path d="M1 9L244 199.500Q260 211 276 199.500L519 9" fill="none" stroke="rgba(229,207,169,.42)"></path></svg>
+<svg class="f-in" viewBox="0 0 520 214" aria-hidden="true"><defs><linearGradient id="fi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6A77B"></stop><stop offset="1" stop-color="#7A6141"></stop></linearGradient></defs><path d="M0 8Q0 0 8 0H512Q520 0 520 8L276 200Q260 212 244 200Z" fill="url(#fi)"></path></svg>
+<div class="seal"><b aria-hidden="true">f</b></div>
+</div>
+</div></div>
+</div>
+</div></div>
+<div class="wrap uact2"><div class="seg pick" role="group" aria-label="اختار الكيس" data-bind="aria-label:t.pickBag"><button type="button" class="on" aria-pressed="true" data-bind="class:kEsp;aria-pressed:isEsp" data-on="click:pickEsp"><bdi>Egyptian Espresso</bdi></button><button type="button" class="" aria-pressed="false" data-bind="class:kBlo;aria-pressed:isBlo" data-on="click:pickBlo"><bdi>Blonde Roast</bdi></button></div>
+<button class="btn btn-gold" type="button" data-on="click:addWithCard"><span class="ar">أضف الكيس + كارت التحضير ←</span><span class="en">Add the bag + brew card →</span></button></div>
+</section>
+
+<section id="grind" class="sec" aria-label="حبوب أو مطحون" data-bind="aria-label:t.grind">
+<canvas class="gfx" aria-hidden="true"></canvas>
+<h2 class="disp gh"><span class="ar">تطحن إنت،<span class="g"> ولا نطحنلك إحنا؟</span></span><span class="en">You grind it,<em class="g"> or we do?</em></span></h2>
+<div class="wrap split">
+<div class="gcol">
+<div class="gpic"><img src="images/whole_beans_dark.jpg" alt="حبوب قهوة محمّصة" data-bind="alt:t.beansAlt"></div>
+<h3 class="disp"><span class="ar">حبوب كاملة <bdi>(Whole Bean)</bdi></span><span class="en">Whole bean</span></h3>
+<p><span class="ar">لو عندك مطحنتك وعارف طحنتك اتعامل — بس إحنا بردو هنبعتلك الجرامات في الكارت عشان تظبط الفنجان بالملّي.</span><span class="en">Got your own grinder and know your setting? Go for it. We’ll still send the grams in the card, so every shot lands.</span></p>
+<button class="btn btn-ghost" type="button" data-on="click:addWhole"><span class="ar">اطلب حبوب كاملة — 400 ج</span><span class="en">Order whole bean — 400 EGP</span></button>
+</div>
+<i aria-hidden="true"></i>
+<div class="gcol">
+<div class="gpic"><img src="images/ground_espresso_dark.jpg" alt="قهوة مطحونة طازج في البورتافلتر" data-bind="alt:t.groundAlt"></div>
+<h3 class="disp"><span class="ar">مطحونة حسب ماكينتك</span><span class="en">Ground for your machine</span></h3>
+<p><span class="ar">هنتواصل معاك بعد الطلب نعرف نوع ماكينتك بالظبط، نطحنهالك طازج قبل الشحن، وتوصلك لحد بابك مع كارت التحضير.</span><span class="en">We’ll contact you after the order to learn your exact machine, grind it fresh before shipping, and bring it to your door with the sealed card.</span></p>
+<button class="btn btn-ghost" type="button" data-on="click:addGround"><span class="ar">اطلب مطحون لماكينتك — 400 ج</span><span class="en">Order ground for my machine — 400 EGP</span></button>
+</div>
+</div>
+</section>
+
+<fundamental-roast id="roast" product-href="#product" lang="ar" data-bind="lang:lang"></fundamental-roast>
+
+
+<section id="math" class="sec">
+<div class="wrap two">
+<div>
+<h2 class="disp"><span class="ar">احسبها صح.</span><span class="en">Do the <em>real</em> math.</span></h2>
+<div class="slide">
+<label for="cups"><span><span class="ar">كام كوب في اليوم؟</span><span class="en">How many cups a day?</span></span><output><span class="ar"><span data-text="cupsAr">كوبين</span></span><span class="en"><span data-text="cupsEn">2 cups</span></span></output></label>
+<input id="cups" type="range" min="1" max="4" step="1" value="2" data-bind="value:cups" data-on="input:setCups">
+<div class="ticks" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+</div>
+<p class="mute" style="font-size: 14px"><span class="ar">الحسبة على 22 يوم شغل في الشهر.</span><span class="en">Based on 22 workdays a month.</span></p>
+<div class="cmp">
+<div><b><span class="ar">كافيهات كل يوم</span><span class="en">Daily cafés</span></b><small><span class="ar">~100 جنيه للكوب</span><span class="en">~100 EGP / cup</span></small><span class="num"><span data-text="cafe">4,400</span></span><i style="width: 50%" data-bind="width:wCafe"></i></div>
+<div><b><span class="ar">إيطالي مستورد</span><span class="en">Imported Italian</span></b><small><span class="ar">1,600 جنيه للـ 250 جم</span><span class="en">1,600 EGP / 250 g</span></small><span class="num"><span data-text="ital">4,400</span></span><i style="width: 50%" data-bind="width:wCafe"></i></div>
+<div class="us"><b><span class="ar"><bdi>Fundamental</bdi> — أي كيس فيهم</span><span class="en">Fundamental — either bag</span></b><small><span class="ar">400 جنيه = ~25 جنيه للكوب</span><span class="en">400 EGP = ~25 EGP / cup</span></small><span class="num"><span data-text="ours">1,100</span></span><i style="width: 12.5%" data-bind="width:wOurs"></i></div>
+</div>
+<div class="save">
+<div><span class="mute"><span class="ar">بتوفّر كل شهر</span><span class="en">You save every month</span></span><div class="amt"><span class="num"><span data-text="save">3,300</span></span><span><span class="ar">جنيه</span><span class="en">EGP</span></span></div></div>
+<button class="btn btn-gold" type="button" data-on="click:openCart"><span class="ar">اطلب كيسك — 400 ج ←</span><span class="en">Order your bag — 400 EGP →</span></button>
+</div>
+<div class="ship"><img src="images/peephole_dark.jpg" alt="مندوبة Fundamental من العين السحرية" data-bind="alt:t.peepAlt"><p><span class="ar">توصيل لحد باب بيتك في 48 ساعة • كاش أو <bdi>InstaPay</bdi> • دعم <bdi>Coffee Master</bdi> 24 ساعة</span><span class="en">To your door in 48 hours • Cash or InstaPay • 24-hour Coffee Master support</span></p></div>
+</div>
+<figure class="look">
+<div class="ph"><img class="kimg" src="images/amir_01_flash_kitchen.jpg" alt="صباح في مطبخ قاهري مع كيس Fundamental" data-bind="alt:t.kitchenAlt"></div>
+<figcaption><span class="kick">CAIRO MORNINGS • RAW FLASH</span><blockquote class="disp"><span class="ar">«أول صباح في المطبخ من غير ما أنزل أدفع 100 جنيه في الكافيه.»</span><span class="en">“My first morning in the kitchen without going down to pay 100 pounds at the café.”</span></blockquote></figcaption>
+</figure>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="glow"></div>
+<div class="wrap" style="position: relative">
+<h2 class="disp"><span class="ar">جاهز تظبط أول كوب؟</span><span class="en">Ready to nail <em>the first one?</em></span></h2>
+<button class="btn btn-gold" type="button" data-on="click:openCart"><span class="ar">اطلب <bdi>Fundamental</bdi> — 400 جنيه ←</span><span class="en">Order Fundamental — 400 EGP →</span></button>
+<img class="mono" src="images/logo_light.png" alt="Fundamental Coffee Supply Co.">
+</div>
+<div class="base">© 2026 Fundamental Coffee Supply Co. — Coffee, Rooted in Purpose.</div>
+</footer>
+
+<div class="scrim" aria-hidden="true" data-bind="class:scrimCls" data-on="click:closeCart"></div>
+<aside class="drawer" role="dialog" aria-label="السلة" data-bind="class:drawerCls;aria-label:t.cart" data-on="keydown:drawerKey">
+<div class="dh"><h2 class="disp"><span class="ar">سلّتك</span><span class="en">Your cart</span></h2><button class="x" type="button" aria-label="إغلاق" data-bind="aria-label:t.close" data-on="click:closeCart"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#E5CFA9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"></path></svg></button></div>
+<div class="item"><img src="images/bag_cutout.png" alt=""><div><b dir="ltr">Egyptian Espresso</b><span class="mute"><span class="ar">250 جم — 400 جنيه</span><span class="en">250 g — 400 EGP</span></span><br><span class="qty"><button type="button" aria-label="قلّل" data-bind="aria-label:t.less" data-on="click:decEsp">−</button><span aria-live="polite"><span data-text="nEsp">0</span></span><button type="button" aria-label="زوّد" data-bind="aria-label:t.more" data-on="click:incEsp">+</button></span></div></div>
+<div class="item"><img src="images/bag_blonde.png" alt=""><div><b dir="ltr">Blonde Roast</b><span class="mute"><span class="ar">250 جم — 400 جنيه</span><span class="en">250 g — 400 EGP</span></span><br><span class="qty"><button type="button" aria-label="قلّل" data-bind="aria-label:t.less" data-on="click:decBlo">−</button><span aria-live="polite"><span data-text="nBlo">0</span></span><button type="button" aria-label="زوّد" data-bind="aria-label:t.more" data-on="click:incBlo">+</button></span></div></div>
+<div class="when" data-if="isEmpty"><p class="empty mute"><span class="ar">دوس + على الكيس اللي على مزاجك.</span><span class="en">Tap + on the bag you’re in the mood for.</span></p></div>
+<div class="when" data-if="hasItem" hidden>
+<div>
+<div style="margin-top: 20px"><span class="lbl"><span class="ar">الطحنة</span><span class="en">Grind</span></span><div class="seg"><button type="button" class="" aria-pressed="false" data-bind="class:gWhole;aria-pressed:isWhole" data-on="click:setWhole"><span class="ar">حبوب كاملة</span><span class="en">Whole Bean</span></button><button type="button" class="on" aria-pressed="true" data-bind="class:gGround;aria-pressed:isGround" data-on="click:setGround"><span class="ar">مطحون لماكينتي</span><span class="en">Custom Machine Grind</span></button></div></div>
+<label class="fld"><span><span class="ar">الماكينة (لكارت التحضير)</span><span class="en">Machine (for the brew card)</span></span><select data-bind="value:machine" data-on="input:setMachine"><option value="dedica">De'Longhi Dedica</option><option value="breville">Breville / Sage</option><option value="gaggia">Gaggia Classic</option><option value="moka">Moka Pot</option><option value="kanaka">Turkish Kanaka / كنكة تركي</option><option value="other">Other / أخرى</option></select></label>
+<label class="fld" data-bind="class:fName"><span><span class="ar">الاسم</span><span class="en">Name</span></span><input type="text" autocomplete="name" value="" data-bind="value:name" data-on="input:setName"></label>
+<label class="fld" data-bind="class:fPhone"><span><span class="ar">واتساب</span><span class="en">WhatsApp</span></span><input type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01X XXXX XXXX" value="" data-bind="value:phone" data-on="input:setPhone"></label>
+<label class="fld" data-bind="class:fArea"><span><span class="ar">المنطقة في القاهرة</span><span class="en">Area in Cairo</span></span><input type="text" autocomplete="address-level2" placeholder="المعادي، مدينة نصر، التجمع…" value="" data-bind="placeholder:t.areaPh;value:area" data-on="input:setArea"></label>
+<div style="margin-top: 20px"><span class="lbl"><span class="ar">الدفع</span><span class="en">Payment</span></span><div class="seg"><button type="button" class="on" aria-pressed="true" data-bind="class:pCod;aria-pressed:isCod" data-on="click:setCod"><span class="ar">كاش عند الاستلام</span><span class="en">Cash on delivery</span></button><button type="button" class="" aria-pressed="false" data-bind="class:pInsta;aria-pressed:isInsta" data-on="click:setInsta">InstaPay</button></div></div>
+<div class="tot"><span><span class="ar">الإجمالي</span><span class="en">Total</span></span><span class="price"><span class="num"><span data-text="total">0</span></span><span><span class="ar">جنيه</span><span class="en">EGP</span></span></span></div>
+<button class="btn btn-gold" type="button" style="width: 100%" data-on="click:submit"><span class="ar">أكّد الطلب ←</span><span class="en">Confirm order →</span></button>
+<div class="when" data-if="showErr" hidden><p class="err" role="alert"><span class="ar">كمّل الاسم والمنطقة، واكتب رقم واتساب مصري صحيح (11 رقم).</span><span class="en">Add your name and area, and a valid 11-digit Egyptian WhatsApp number.</span></p></div>
+</div>
+</div>
+</aside>
+<div class="toast" role="status" data-bind="class:toastCls"><span class="num"><span data-text="orderNo">FND-0000</span></span><span><span class="ar">طلبك اتأكد. هنكلّمك واتساب نثبّت الطحنة ومعاد التوصيل.</span><span class="en">Order confirmed. We’ll WhatsApp you to settle the grind and delivery time.</span></span></div>
+</div>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="fundamental-roast/roast.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
