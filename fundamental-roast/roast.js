@@ -7,36 +7,36 @@
   const base = new URL(".", document.currentScript.src).href;
   const fontCSS = `@font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASEfonts/amiri-arabic-400-normal.woff2");
+  src: url("ASSET_BASE../fonts/amiri-arabic-400-normal.woff2");
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASEfonts/amiri-arabic-700-normal.woff2");
+  src: url("ASSET_BASE../fonts/amiri-arabic-700-normal.woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastInter;
-  src: url("ASSET_BASEfonts/inter-latin-wght-normal.woff2");
+  src: url("ASSET_BASE../fonts/inter-latin-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastNoto;
-  src: url("ASSET_BASEfonts/noto-sans-arabic-arabic-wght-normal.woff2");
+  src: url("ASSET_BASE../fonts/noto-sans-arabic-arabic-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-normal.woff2");
+  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-normal.woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-italic.woff2");
+  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-italic.woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -1046,6 +1046,69 @@ h2 + p {
       url("ASSET_BASEimages/air.jpg") 23% center / cover;
   }
 }
+
+@media (max-width: 860px), (pointer: coarse) {
+  #roast::after { display: none !important; }
+  .beanArt img { filter: none !important; }
+  .twins:before { filter: none !important; }
+  .twins .unit img { filter: none !important; }
+  .twins .depth { transition: none !important; }
+  #roast:not(.pinned) { scroll-margin-top: 72px; }
+  #roast:not(.pinned) .track article {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding: 48px 6vw;
+    gap: 24px;
+    text-align: center;
+  }
+  #roast:not(.pinned) .beanArt img {
+    height: min(56vw, 240px);
+    transform: rotate(12deg);
+  }
+  #roast:not(.pinned) .roastCopy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #roast:not(.pinned) .roastCopy h2,
+  #roast:not(.pinned) .roastCopy h2 em {
+    display: inline;
+    font-size: clamp(34px, 11vw, 52px);
+    line-height: 1.05;
+  }
+  #roast:not(.pinned) .roastCopy strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+  }
+  #roast:not(.pinned) .roastCopy p {
+    margin: 10px auto 0;
+    font-size: 15px;
+    max-width: 34ch;
+  }
+  #roast:not(.pinned) .badge {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  #roast:not(.pinned) .finale {
+    padding: 54px 6vw 60px;
+    background: radial-gradient(ellipse 80% 50% at 50% 30%, #152b3b 0%, #091823 70%);
+    min-height: auto;
+  }
+  #roast:not(.pinned) .finale .twins {
+    width: min(76vw, 310px);
+    margin: 0 auto 22px;
+  }
+  #roast:not(.pinned) .closing h2 {
+    font-size: clamp(28px, 8.6vw, 42px);
+    line-height: 1.25;
+  }
+  #roast:not(.pinned) .closing .cta {
+    margin-top: 20px;
+    min-height: 48px;
+    padding: 0 26px;
+  }
+}
 </style><div class="scope"><section id="roast" dir="ltr">
         <button hidden id="enableFilm" data-en="Enable and play the roast scene">
           فعّل الحركة وشغّل مشهد التحميص
@@ -1071,7 +1134,7 @@ h2 + p {
         </div>
         <div class="track" dir="ltr">
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_blonde.png" alt="Blonde" /></div>
+            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_blonde.webp" alt="Blonde" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 01 / 03</div>
               <h2 dir="ltr">Blonde <em>Roast</em></h2>
@@ -1082,7 +1145,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_medium.png" alt="Medium" /></div>
+            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_medium.webp" alt="Medium" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 02 / 03</div>
               <h2 dir="ltr">Medium <em>Roast</em></h2>
@@ -1093,7 +1156,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_dark.png" alt="Dark" /></div>
+            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_dark.webp" alt="Dark" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 03 / 03</div>
               <h2 dir="ltr">Dark <em>Roast</em></h2>
@@ -1112,12 +1175,12 @@ h2 + p {
           <div class="twins lastPair" aria-label="Egyptian Espresso & Blonde Roast" dir="ltr">
             <div class="unit blonde">
               <div class="depth">
-                <img src="ASSET_BASEimages/blonde.png" alt="Blonde Roast" fetchpriority="high" />
+                <img src="ASSET_BASEimages/blonde.webp" alt="Blonde Roast" loading="lazy" decoding="async" />
               </div>
             </div>
             <div class="unit pouch">
               <div class="depth">
-                <img src="ASSET_BASEimages/pouch.png" alt="Egyptian Espresso" fetchpriority="high" />
+                <img src="ASSET_BASEimages/pouch.webp" alt="Egyptian Espresso" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -1147,7 +1210,7 @@ h2 + p {
       script.onload = resolve;
       script.onerror = () =>
         reject(new Error("Missing Fundamental dependency: " + file));
-      script.src = new URL("vendor/" + file + ".min.js", base);
+      script.src = new URL("../js/" + file + ".min.js", base);
       document.head.append(script);
     });
   }
@@ -1250,14 +1313,19 @@ h2 + p {
           href.startsWith("#") && document.getElementById(href.slice(1));
         if (section) {
           e.preventDefault();
-          section.scrollIntoView({
-            block: "start",
-            behavior: reduced ? "instant" : "smooth",
-          });
+          if (reduced || isMobile) {
+            const top = Math.max(0, Math.round(section.getBoundingClientRect().top + (window.scrollY || 0) - 76));
+            window.scrollTo(0, top);
+            document.documentElement.scrollTop = top;
+            document.body.scrollTop = top;
+          } else {
+            section.scrollIntoView({ block: "start", behavior: "smooth" });
+          }
         }
       };
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduced) {
+      const isMobile = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+      if (!reduced && !isMobile) {
         const target = $(".lastPair");
         target.onpointermove = (e) => {
           const rect = target.getBoundingClientRect();
@@ -1300,7 +1368,9 @@ h2 + p {
       if (reduced) {
         enable.hidden = false;
         enable.onclick = () => start(true);
-      } else start();
+      } else if (!isMobile) {
+        start();
+      }
 
       // All shots share a single scroll playhead. The three photographic bean
       // layers have their own curved flight paths and independently timed focus.
@@ -1340,7 +1410,7 @@ h2 + p {
           seed = (seed * 16807) % 2147483647;
           return seed / 2147483647;
         }
-        for (let i = 0; i < 178; i++)
+        for (let i = 0; i < 72; i++)
           particles.push({
             x: random(),
             y: random(),
@@ -1565,7 +1635,7 @@ h2 + p {
               "brightness(" +
               (1.01 - 0.23 * lead + 0.21 * focus + 0.1 * i) +
               ") drop-shadow(-3px -2px 3px #ffc47960) drop-shadow(10px 24px 20px #0009)" +
-              (blur > 0.1 ? " blur(" + blur + "px)" : "");
+              (blur > 0.8 ? " blur(" + blur.toFixed(1) + "px)" : "");
             const opacity =
               smooth(0.12, 0.2, p) *
               (1 - smooth(0.028, 0.37, Math.abs(slide - i)));
