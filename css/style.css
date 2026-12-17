@@ -47,7 +47,7 @@ a{color:#E5CFA9}a:hover{color:#F3EFE8}
 .is-static .bar,.is-static .pre,.is-static .ring{display:none!important}
 .glow{position:absolute;pointer-events:none;border-radius:50%}
 .ring{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(229,207,169,.75);border-radius:50%;z-index:95;pointer-events:none;opacity:0}
-@media (hover:none),(pointer:coarse){.ring{display:none}}
+@media (hover:none),(pointer:coarse),(max-width:1024px){.ring{display:none!important}}
 
 /* curtain */
 .pre{position:fixed;inset:0;z-index:100;background:#050A0D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;clip-path:inset(0 0 0 0);animation:preOut .7s 4.5s cubic-bezier(.76,0,.24,1) forwards}

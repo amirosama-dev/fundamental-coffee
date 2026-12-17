@@ -30,6 +30,7 @@ class View {
     this.vals = this.renderVals();
     this.jobs.forEach((job) => job(this.vals));
     document.documentElement.lang = this.state.lang;
+    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
   }
   setState(next, done) {
     const prev = this.state;
@@ -58,6 +59,7 @@ class Site extends View {
     this.alive = false;
     this.teardown();
     clearTimeout(this.rt); clearTimeout(this.tt); clearTimeout(this.bt);
+    if (window.__fndScrollStop) window.__fndScrollStop();
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('pointermove', this.onMove);
   }
@@ -82,10 +84,10 @@ class Site extends View {
     return !window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   onResize = () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    if (w === this.w && Math.abs(h - this.h) < 130) return; /* phone address bar */
+    const w = window.innerWidth;
+    if (w === this.w) return; /* ignore height-only changes (mobile browser bar / keyboard) */
     clearTimeout(this.rt);
-    this.rt = setTimeout(() => { if (!this.alive) return; this.build(); }, 180);
+    this.rt = setTimeout(() => { if (!this.alive || window.innerWidth === this.w) return; this.build(); }, 180);
   };
   onMove = (e) => {
     this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -127,7 +129,9 @@ class Site extends View {
       this.reveals(gsap);
       gsap.to(this.$('.bar i'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
       this.ringEl = this.$('.ring');
-      this.ringTo = { x: gsap.quickTo(this.ringEl, 'x', { duration: .35, ease: 'power3' }), y: gsap.quickTo(this.ringEl, 'y', { duration: .35, ease: 'power3' }) };
+      if (this.w > 1024 && !window.matchMedia('(hover:none),(pointer:coarse)').matches) {
+        this.ringTo = { x: gsap.quickTo(this.ringEl, 'x', { duration: .35, ease: 'power3' }), y: gsap.quickTo(this.ringEl, 'y', { duration: .35, ease: 'power3' }) };
+      }
     }, el);
     this.first = false;
     const a = this.embersTick, b = this.heroTick, g = this.grindTick;
@@ -364,6 +368,41 @@ class Site extends View {
   choose(grind) { this.lastFocus = document.activeElement; this.setState({ grind, cart: true, menu: false, err: false }, () => this.focusCart()); }
   focusCart() { setTimeout(() => { const x = this.el && this.$('.drawer .x'); x && x.focus({ preventScroll: true }); }, 80); }
   close() { this.setState({ cart: false }); if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus({ preventScroll: true }); }
+  scrollToY(top, onDone) {
+    const y = Math.max(0, Math.round(top));
+    if (window.__fndScrollStop) window.__fndScrollStop();
+    const mob = window.innerWidth <= 1024 || window.matchMedia('(pointer: coarse)').matches;
+    if (mob || this.isStatic() || !window.gsap) {
+      window.scrollTo(0, y);
+      document.documentElement.scrollTop = y;
+      document.body.scrollTop = y;
+      if (onDone) onDone();
+      return;
+    }
+    const cur = window.scrollY || document.documentElement.scrollTop || 0;
+    if (Math.abs(y - cur) <= 1) { window.scrollTo(0, y); if (onDone) onDone(); return; }
+    const sc = { y: cur };
+    let tw = null;
+    const stop = () => {
+      if (tw) { tw.kill(); tw = null; }
+      if (window.__fndScrollStop === stop) window.__fndScrollStop = null;
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+    };
+    window.__fndScrollStop = stop;
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    const dur = Math.min(0.95, Math.max(0.35, Math.abs(y - cur) / 4500));
+    tw = window.gsap.to(sc, {
+      y, duration: dur, ease: 'power3.out',
+      onUpdate: () => { window.scrollTo(0, sc.y); },
+      onComplete: () => {
+        stop();
+        window.scrollTo(0, y);
+        if (onDone) onDone();
+      },
+    });
+  }
 
   renderVals() {
     const s = this.state, ar = s.lang === 'ar', set = (o) => () => this.setState(o), val = (k) => (e) => this.setState({ [k]: e.target.value, err: false });
@@ -379,8 +418,18 @@ class Site extends View {
       menuOpen: s.menu, menuCls: 'mobile-menu' + (s.menu ? ' on' : ''), toggleMenu: set({ menu: !s.menu }),
       go: (e) => {
         const id = e.currentTarget.getAttribute('href'), el = this.$(id); if (!el) return;
-        e.preventDefault(); this.setState({ menu: false });
-        window.scrollTo({ top: id === '#hero' ? 0 : el.getBoundingClientRect().top + (window.scrollY || 0) - (id === '#roast' ? 0 : 20), behavior: 'smooth' });
+        e.preventDefault();
+        const off = id === '#roast' ? 0 : 20;
+        const targetY = () => (id === '#hero' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0) - off)));
+        const run = () => {
+          this.scrollToY(targetY(), () => {
+            const t2 = targetY();
+            const now = window.scrollY || document.documentElement.scrollTop || 0;
+            if (Math.abs(t2 - now) > 6) window.scrollTo(0, t2);
+          });
+        };
+        if (this.state.menu) this.setState({ menu: false }, () => requestAnimationFrame(run));
+        else run();
       },
       t: {
         navLabel: T('التنقل الرئيسي', 'Main'), menu: T('القائمة', 'Menu'), close: T('إغلاق', 'Close'), cart: T('السلة', 'Cart'), story: T('قصتي', 'My story'), grind: T('حبوب أو مطحون', 'Whole bean or ground'), roast: T('رحلة التحميص', 'The roast'),

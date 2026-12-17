@@ -7,36 +7,36 @@
   const base = new URL(".", document.currentScript.src).href;
   const fontCSS = `@font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASEfonts/amiri-arabic-400-normal.woff2");
+  src: url("ASSET_BASE../fonts/amiri-arabic-400-normal.woff2");
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASEfonts/amiri-arabic-700-normal.woff2");
+  src: url("ASSET_BASE../fonts/amiri-arabic-700-normal.woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastInter;
-  src: url("ASSET_BASEfonts/inter-latin-wght-normal.woff2");
+  src: url("ASSET_BASE../fonts/inter-latin-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastNoto;
-  src: url("ASSET_BASEfonts/noto-sans-arabic-arabic-wght-normal.woff2");
+  src: url("ASSET_BASE../fonts/noto-sans-arabic-arabic-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-normal.woff2");
+  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-normal.woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-italic.woff2");
+  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-italic.woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -1071,7 +1071,7 @@ h2 + p {
         </div>
         <div class="track" dir="ltr">
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_blonde.png" alt="Blonde" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_blonde.webp" alt="Blonde" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 01 / 03</div>
               <h2 dir="ltr">Blonde <em>Roast</em></h2>
@@ -1082,7 +1082,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_medium.png" alt="Medium" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_medium.webp" alt="Medium" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 02 / 03</div>
               <h2 dir="ltr">Medium <em>Roast</em></h2>
@@ -1093,7 +1093,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_dark.png" alt="Dark" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_dark.webp" alt="Dark" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 03 / 03</div>
               <h2 dir="ltr">Dark <em>Roast</em></h2>
@@ -1112,12 +1112,12 @@ h2 + p {
           <div class="twins lastPair" aria-label="Egyptian Espresso & Blonde Roast" dir="ltr">
             <div class="unit blonde">
               <div class="depth">
-                <img src="ASSET_BASEimages/blonde.png" alt="Blonde Roast" fetchpriority="high" />
+                <img src="ASSET_BASEimages/blonde.webp" alt="Blonde Roast" fetchpriority="high" />
               </div>
             </div>
             <div class="unit pouch">
               <div class="depth">
-                <img src="ASSET_BASEimages/pouch.png" alt="Egyptian Espresso" fetchpriority="high" />
+                <img src="ASSET_BASEimages/pouch.webp" alt="Egyptian Espresso" fetchpriority="high" />
               </div>
             </div>
           </div>
@@ -1219,11 +1219,60 @@ h2 + p {
       signal.addEventListener(
         "abort",
         () => {
+          if (window.__fndScrollStop) window.__fndScrollStop();
           observer.disconnect();
           media?.revert();
         },
         { once: true },
       );
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function scrollPageTo(top, onDone) {
+        const y = Math.max(0, Math.round(top));
+        if (window.__fndScrollStop) window.__fndScrollStop();
+        const mob =
+          window.innerWidth <= 1024 || matchMedia("(pointer: coarse)").matches;
+        if (mob || reduced || !window.gsap) {
+          window.scrollTo(0, y);
+          document.documentElement.scrollTop = y;
+          document.body.scrollTop = y;
+          if (onDone) onDone();
+          return;
+        }
+        const cur = window.scrollY || document.documentElement.scrollTop || 0;
+        if (Math.abs(y - cur) <= 1) {
+          window.scrollTo(0, y);
+          if (onDone) onDone();
+          return;
+        }
+        const sc = { y: cur };
+        let tw = null;
+        const stop = () => {
+          if (tw) {
+            tw.kill();
+            tw = null;
+          }
+          if (window.__fndScrollStop === stop) window.__fndScrollStop = null;
+          window.removeEventListener("wheel", stop);
+          window.removeEventListener("touchstart", stop);
+        };
+        window.__fndScrollStop = stop;
+        window.addEventListener("wheel", stop, { passive: true });
+        window.addEventListener("touchstart", stop, { passive: true });
+        const dur = Math.min(0.95, Math.max(0.35, Math.abs(y - cur) / 4500));
+        tw = window.gsap.to(sc, {
+          y,
+          duration: dur,
+          ease: "power3.out",
+          onUpdate: () => {
+            window.scrollTo(0, sc.y);
+          },
+          onComplete: () => {
+            stop();
+            window.scrollTo(0, y);
+            if (onDone) onDone();
+          },
+        });
+      }
       cta.onclick = (e) => {
         if (
           e.defaultPrevented ||
@@ -1250,13 +1299,23 @@ h2 + p {
           href.startsWith("#") && document.getElementById(href.slice(1));
         if (section) {
           e.preventDefault();
-          section.scrollIntoView({
-            block: "start",
-            behavior: reduced ? "instant" : "smooth",
+          const targetY = () =>
+            Math.max(
+              0,
+              Math.round(
+                section.getBoundingClientRect().top +
+                  (window.scrollY || document.documentElement.scrollTop || 0) -
+                  20,
+              ),
+            );
+          scrollPageTo(targetY(), () => {
+            const t2 = targetY();
+            const now =
+              window.scrollY || document.documentElement.scrollTop || 0;
+            if (Math.abs(t2 - now) > 6) window.scrollTo(0, t2);
           });
         }
       };
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!reduced) {
         const target = $(".lastPair");
         target.onpointermove = (e) => {
@@ -1624,14 +1683,14 @@ h2 + p {
         chapters.forEach((btn, i) => {
           btn.setAttribute("aria-label", labels[i] + " Roast");
           btn.onclick = () => {
-            if (journey)
-              scrollTo({
-                top:
-                  journey.start +
-                  ((journey.end - journey.start) * Number(btn.dataset.time)) /
-                    LENGTH,
-                behavior: "smooth",
-              });
+            if (!journey) return;
+            const target =
+              journey.start +
+              ((journey.end - journey.start) * Number(btn.dataset.time)) /
+                LENGTH;
+            scrollPageTo(target, () => {
+              ScrollTrigger.update();
+            });
           };
         });
         media.add("(min-height: 420px)", () => {
