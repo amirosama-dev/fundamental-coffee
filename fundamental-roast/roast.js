@@ -7,36 +7,36 @@
   const base = new URL(".", document.currentScript.src).href;
   const fontCSS = `@font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASE../fonts/amiri-arabic-400-normal.woff2");
+  src: url("ASSET_BASEfonts/amiri-arabic-400-normal.woff2");
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastAmiri;
-  src: url("ASSET_BASE../fonts/amiri-arabic-700-normal.woff2");
+  src: url("ASSET_BASEfonts/amiri-arabic-700-normal.woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastInter;
-  src: url("ASSET_BASE../fonts/inter-latin-wght-normal.woff2");
+  src: url("ASSET_BASEfonts/inter-latin-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastNoto;
-  src: url("ASSET_BASE../fonts/noto-sans-arabic-arabic-wght-normal.woff2");
+  src: url("ASSET_BASEfonts/noto-sans-arabic-arabic-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-normal.woff2");
+  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-normal.woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
   font-family: FndRoastCormorant;
-  src: url("ASSET_BASE../fonts/cormorant-garamond-latin-500-italic.woff2");
+  src: url("ASSET_BASEfonts/cormorant-garamond-latin-500-italic.woff2");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -250,7 +250,7 @@ h2 + p {
 
 #roast {
   overflow: hidden;
-  background: #0d1820;
+  background: #e9e0cf;
   position: relative;
   scroll-margin-top: calc(var(--head) * -0.76);
 }
@@ -1046,41 +1046,6 @@ h2 + p {
       url("ASSET_BASEimages/air.jpg") 23% center / cover;
   }
 }
-
-@media (max-width: 860px) {
-  .scope { --head: 78px; }
-  .pinned .filmControls {
-    top: 82px !important;
-  }
-  .pinned .finale {
-    padding: 96px 5vw 28px !important;
-    gap: 2.6svh !important;
-    justify-content: center !important;
-  }
-  .pinned .finale .twins {
-    width: min(68vw, 34svh) !important;
-    margin: 0 auto !important;
-  }
-  .pinned .closing h2 {
-    font-size: clamp(26px, 7.6vw, 40px) !important;
-    line-height: 1.2 !important;
-  }
-  .pinned .closing em {
-    font-size: clamp(32px, 9.6vw, 50px) !important;
-  }
-  .pinned .meter {
-    bottom: 2.6svh !important;
-  }
-  .pinned .roastCopy {
-    top: 56% !important;
-  }
-}
-
-/* ROAST_DESK_PERF */
-
-#roast::after { display: none !important; }
-.actor img { filter: drop-shadow(0 14px 16px rgba(0,0,0,0.4)); will-change: transform; }
-.filmControls button, .chapters button { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 </style><div class="scope"><section id="roast" dir="ltr">
         <button hidden id="enableFilm" data-en="Enable and play the roast scene">
           فعّل الحركة وشغّل مشهد التحميص
@@ -1106,7 +1071,7 @@ h2 + p {
         </div>
         <div class="track" dir="ltr">
           <article>
-            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_blonde.webp" alt="Blonde" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_blonde.png" alt="Blonde" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 01 / 03</div>
               <h2 dir="ltr">Blonde <em>Roast</em></h2>
@@ -1117,7 +1082,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_medium.webp" alt="Medium" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_medium.png" alt="Medium" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 02 / 03</div>
               <h2 dir="ltr">Medium <em>Roast</em></h2>
@@ -1128,7 +1093,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_dark.webp" alt="Dark" /></div>
+            <div class="beanArt"><img loading="eager" src="ASSET_BASEimages/bean_dark.png" alt="Dark" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 03 / 03</div>
               <h2 dir="ltr">Dark <em>Roast</em></h2>
@@ -1147,12 +1112,12 @@ h2 + p {
           <div class="twins lastPair" aria-label="Egyptian Espresso & Blonde Roast" dir="ltr">
             <div class="unit blonde">
               <div class="depth">
-                <img src="ASSET_BASEimages/blonde.webp" alt="Blonde Roast" decoding="async" />
+                <img src="ASSET_BASEimages/blonde.png" alt="Blonde Roast" fetchpriority="high" />
               </div>
             </div>
             <div class="unit pouch">
               <div class="depth">
-                <img src="ASSET_BASEimages/pouch.webp" alt="Egyptian Espresso" decoding="async" />
+                <img src="ASSET_BASEimages/pouch.png" alt="Egyptian Espresso" fetchpriority="high" />
               </div>
             </div>
           </div>
@@ -1182,7 +1147,7 @@ h2 + p {
       script.onload = resolve;
       script.onerror = () =>
         reject(new Error("Missing Fundamental dependency: " + file));
-      script.src = new URL("../js/" + file + ".min.js", base);
+      script.src = new URL("vendor/" + file + ".min.js", base);
       document.head.append(script);
     });
   }
@@ -1285,24 +1250,14 @@ h2 + p {
           href.startsWith("#") && document.getElementById(href.slice(1));
         if (section) {
           e.preventDefault();
-          if (reduced || isMobile) {
-            const top = Math.max(0, Math.round(section.getBoundingClientRect().top + (window.scrollY || 0) - 76));
-            window.scrollTo(0, top);
-            document.documentElement.scrollTop = top;
-            document.body.scrollTop = top;
-          } else {
-            const curY = window.scrollY || document.documentElement.scrollTop || 0;
-            const top = Math.max(0, Math.round(section.getBoundingClientRect().top + curY - 24));
-            if (window.gsap) {
-              const sc = { y: curY };
-              window.gsap.to(sc, { y: top, duration: 0.7, ease: "power3.out", onUpdate: () => window.scrollTo(0, sc.y) });
-            } else window.scrollTo(0, top);
-          }
+          section.scrollIntoView({
+            block: "start",
+            behavior: reduced ? "instant" : "smooth",
+          });
         }
       };
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const isMobile = matchMedia("(max-width: 860px), (pointer: coarse)").matches;
-      if (!reduced && !isMobile) {
+      if (!reduced) {
         const target = $(".lastPair");
         target.onpointermove = (e) => {
           const rect = target.getBoundingClientRect();
@@ -1328,7 +1283,7 @@ h2 + p {
             (loading ||= engine()),
             ...all("img").map((im) => im.decode().catch(() => {})),
           ]);
-          await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]);
+          await document.fonts.ready;
           if (signal.aborted) return;
           media = window.gsap.matchMedia();
           initFilm(window.gsap, window.ScrollTrigger, media);
@@ -1345,9 +1300,7 @@ h2 + p {
       if (reduced) {
         enable.hidden = false;
         enable.onclick = () => start(true);
-      } else {
-        start();
-      }
+      } else start();
 
       // All shots share a single scroll playhead. The three photographic bean
       // layers have their own curved flight paths and independently timed focus.
@@ -1387,7 +1340,7 @@ h2 + p {
           seed = (seed * 16807) % 2147483647;
           return seed / 2147483647;
         }
-        for (let i = 0; i < 24; i++)
+        for (let i = 0; i < 178; i++)
           particles.push({
             x: random(),
             y: random(),
@@ -1414,17 +1367,14 @@ h2 + p {
             HIT_OUT + (d - HIT_IN - (HIT_OUT - HIT_IN) * SLOW) / TAIL,
           );
         };
-        let lastDust = 0;
         let nowPlaying = false,
           shown = 0,
           w = 0,
           h = 0,
           vertical = false;
         function resize() {
-          const nw = stage.clientWidth, nh = stage.clientHeight;
-          if (w && nw === w && nw < 860 && Math.abs(nh - h) < 150) return;
-          w = nw;
-          h = nh;
+          w = stage.clientWidth;
+          h = stage.clientHeight;
           vertical = w < 768;
           canvas.width = w;
           canvas.height = h;
@@ -1516,7 +1466,12 @@ h2 + p {
             "%, " +
             (1 - close * 2) +
             "%,0)";
-          /* filter skipped for 60fps compositing */
+          air.style.filter =
+            "saturate(" +
+            (1.03 + flow1 * 0.16 - flow2 * 0.39 + shoot * 0.19) +
+            ") brightness(" +
+            (1.04 - 0.12 * close + 0.12 * beat + hit * 0.6 + shoot * 0.08) +
+            ")";
           title.style.opacity = entry * (1 - smooth(0.02, 0.13, p));
           title.style.transform = "translateY(" + p * 130 + "px)";
           const minutes = 9 * close + 7 * flow1 + 14 * flow2;
@@ -1606,7 +1561,11 @@ h2 + p {
                 : come *
                   (1 - smooth(0.73, 0.98, next)) *
                   (1 - lead * (1 - incoming) * 0.7);
-            /* static CSS shadow only — avoids per-frame GPU filter thrashing */
+            el.style.filter =
+              "brightness(" +
+              (1.01 - 0.23 * lead + 0.21 * focus + 0.1 * i) +
+              ") drop-shadow(-3px -2px 3px #ffc47960) drop-shadow(10px 24px 20px #0009)" +
+              (blur > 0.1 ? " blur(" + blur + "px)" : "");
             const opacity =
               smooth(0.12, 0.2, p) *
               (1 - smooth(0.028, 0.37, Math.abs(slide - i)));
@@ -1619,7 +1578,7 @@ h2 + p {
           const end = smooth(0.815, 0.93, p);
           badge.style.opacity = end;
           badge.style.transform = "translateY(" + (1 - end) * 24 + "px)";
-          if (seconds - lastDust > 0.05) { lastDust = seconds; dust(seconds, p); }
+          dust(seconds, p);
         }
         function setPlay(active) {
           nowPlaying = active;
@@ -1665,24 +1624,14 @@ h2 + p {
         chapters.forEach((btn, i) => {
           btn.setAttribute("aria-label", labels[i] + " Roast");
           btn.onclick = () => {
-            if (!journey) return;
-            const targetY = Math.round(
-              journey.start +
-                ((journey.end - journey.start) * Number(btn.dataset.time)) /
-                  LENGTH,
-            );
-            if (isMobile || !window.gsap) {
-              window.scrollTo(0, targetY);
-              ScrollTrigger.update();
-            } else {
-              const sc = { y: window.scrollY || 0 };
-              window.gsap.to(sc, {
-                y: targetY,
-                duration: 0.65,
-                ease: "power3.out",
-                onUpdate: () => window.scrollTo(0, sc.y),
+            if (journey)
+              scrollTo({
+                top:
+                  journey.start +
+                  ((journey.end - journey.start) * Number(btn.dataset.time)) /
+                    LENGTH,
+                behavior: "smooth",
               });
-            }
           };
         });
         media.add("(min-height: 420px)", () => {
@@ -1708,9 +1657,9 @@ h2 + p {
               end: () =>
                 "+=" +
                 Math.round(
-                  (innerWidth < 768 ? innerHeight * 1.45 : Math.max(innerWidth * 1.85, innerHeight * 2.2)) * LENGTH,
+                  Math.max(innerWidth * 2.6, innerHeight * 3.15) * LENGTH,
                 ),
-              scrub: 0.55,
+              scrub: 1,
               pin: true,
               anticipatePin: 1,
               onRefresh: () => {
@@ -1760,7 +1709,7 @@ h2 + p {
               last = progress.p;
               entry = progress.entry;
               render(last, entry, seconds);
-            } else if (seconds - lastDust > 0.05) { lastDust = seconds; dust(seconds, last); }
+            } else dust(seconds, last);
           };
           gsap.ticker.add(tick);
           render(0, 0);

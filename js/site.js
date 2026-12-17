@@ -30,7 +30,6 @@ class View {
     this.vals = this.renderVals();
     this.jobs.forEach((job) => job(this.vals));
     document.documentElement.lang = this.state.lang;
-    document.documentElement.dir = this.state.lang === 'ar' ? 'rtl' : 'ltr';
   }
   setState(next, done) {
     const prev = this.state;
@@ -58,40 +57,35 @@ class Site extends View {
   componentWillUnmount() {
     this.alive = false;
     this.teardown();
-    document.body.classList.remove('no-scroll');
     clearTimeout(this.rt); clearTimeout(this.tt); clearTimeout(this.bt);
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener('pointermove', this.onMove);
   }
   componentDidUpdate(_, prev) {
-    if (prev && prev.cart !== this.state.cart) document.body.classList.toggle('no-scroll', !!this.state.cart);
-    if (prev && prev.lang !== this.state.lang && window.ScrollTrigger) requestAnimationFrame(() => { window.ScrollTrigger.sort(); window.ScrollTrigger.refresh(); });
+    if (prev && prev.lang !== this.state.lang && window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
   }
   boot(n) {
     if (!this.alive) return;
     if (!this.el || ((!window.gsap || !window.ScrollTrigger) && n < 80)) { this.bt = setTimeout(() => this.boot(n + 1), 50); return; }
-    window.addEventListener('resize', this.onResize, { passive: true });
-    if (!this.isMobile() && window.matchMedia('(hover: hover)').matches) window.addEventListener('pointermove', this.onMove, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('pointermove', this.onMove, { passive: true });
     this.first = true; this.fly = { k: 1 }; /* 0 = bags off-stage, 1 = landed */
     this.build();
   }
   /* the roast pins late, so once it is in, everything below it is measured again in page order */
   settle(n) {
-    const ST = window.ScrollTrigger; if (!this.alive || n > 120) return;
+    const ST = window.ScrollTrigger; if (!this.alive || n > 100) return;
     if (ST && ST.getAll().some((t) => t.pin && t.pin.id === 'roast')) { ST.sort(); ST.refresh(); ST.sort(); ST.refresh(); return; }
     setTimeout(() => this.settle(n + 1), 100);
-  }
-  isMobile() {
-    return window.innerWidth <= 860 || (window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 1024);
   }
   isStatic() {
     return !window.gsap || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   onResize = () => {
-    const w = window.innerWidth;
-    if (Math.abs(w - this.w) <= 2) return; /* ignore address bar & mobile keyboard height changes */
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === this.w && Math.abs(h - this.h) < 130) return; /* phone address bar */
     clearTimeout(this.rt);
-    this.rt = setTimeout(() => { if (!this.alive) return; this.build(); }, 220);
+    this.rt = setTimeout(() => { if (!this.alive) return; this.build(); }, 180);
   };
   onMove = (e) => {
     this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -106,8 +100,6 @@ class Site extends View {
   teardown() {
     if (this.tick && window.gsap) window.gsap.ticker.remove(this.tick);
     if (this.ctx) this.ctx.revert();
-    if (this.heroIO) { this.heroIO.disconnect(); this.heroIO = null; }
-    if (this.uspIO) { this.uspIO.disconnect(); this.uspIO = null; }
     this.ctx = this.tick = this.ringTo = null;
   }
 
@@ -117,53 +109,30 @@ class Site extends View {
     this.teardown();
     this.w = window.innerWidth; this.h = window.innerHeight;
     const still = this.isStatic();
-    const mobile = this.isMobile();
     el.classList.toggle('is-static', still);
-    el.classList.toggle('is-mobile', mobile);
     el.style.setProperty('--vh', Math.max(this.h, 520) + 'px');
-    const oldPre = this.$('.pre');
     const gsap = window.gsap, ST = window.ScrollTrigger;
-    if (!gsap || !ST) { if (oldPre) oldPre.remove(); return; }
+    if (!gsap || !ST) { this.$('.pre').style.display = 'none'; return; }
     gsap.registerPlugin(ST);
     ST.config({ ignoreMobileResize: true });
-    this.embersTick = this.heroTick = this.grindTick = null;
     this.ctx = gsap.context(() => {
-      this.embers(gsap, still, mobile);
-      this.envelope(gsap, ST, still, mobile);
+      this.embers(gsap, still);
+      this.envelope(gsap, ST, still);
       this.grind(gsap, ST, still);
-      if (still) { if (oldPre) oldPre.remove(); this.hero(gsap, ST, true, mobile); return; }
-      if (mobile) {
-        if (oldPre) oldPre.remove();
-        if (this.first) {
-          this.fly.k = .72;
-          gsap.fromTo(this.fly, { k: .72 }, { k: 1, duration: .7, ease: 'power3.out' });
-          gsap.from(this.$$('.hero-copy > *'), { y: 18, opacity: 0, duration: .48, stagger: .05, ease: 'power3.out' });
-        } else {
-          this.fly.k = 1;
-        }
-      } else {
-        if (this.first) this.curtain(gsap);
-        else if (oldPre) oldPre.remove();
-      }
-      this.hero(gsap, ST, false, mobile);
+      if (still) { this.hero(gsap, ST, true); return; }
+      if (this.first) this.curtain(gsap);
+      else { const oldPre = this.$('.pre'); if (oldPre) oldPre.remove(); }
+      this.hero(gsap, ST, false);
       this.story(gsap);
-      this.reveals(gsap, mobile);
-      gsap.to(this.$('.bar i'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .25 } });
-      if (!mobile && this.w > 1024 && window.matchMedia('(hover: hover)').matches) {
-        this.ringEl = this.$('.ring');
-        this.ringTo = { x: gsap.quickTo(this.ringEl, 'x', { duration: .35, ease: 'power3' }), y: gsap.quickTo(this.ringEl, 'y', { duration: .35, ease: 'power3' }) };
-      }
+      this.reveals(gsap);
+      gsap.to(this.$('.bar i'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+      this.ringEl = this.$('.ring');
+      this.ringTo = { x: gsap.quickTo(this.ringEl, 'x', { duration: .35, ease: 'power3' }), y: gsap.quickTo(this.ringEl, 'y', { duration: .35, ease: 'power3' }) };
     }, el);
     this.first = false;
     const a = this.embersTick, b = this.heroTick, g = this.grindTick;
-    if (a || b || g) {
-      let lastMob = 0;
-      this.tick = (t, dt) => {
-        if (mobile) { if (t - lastMob < 0.02) return; lastMob = t; }
-        a && a(t, dt); b && b(t, dt); g && g(t, dt);
-      };
-      gsap.ticker.add(this.tick);
-    }
+    this.tick = (t, dt) => { a && a(t, dt); b && b(t, dt); g && g(t, dt); };
+    gsap.ticker.add(this.tick);
     ST.sort(); ST.refresh();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.alive && ST.refresh());
   }
@@ -172,37 +141,31 @@ class Site extends View {
     const pre = this.$('.pre'), n = this.$('.pre-n'), o = { v: 0 };
     if (!pre) return;
     pre.style.animation = 'none';
-    pre.style.pointerEvents = 'none';
     gsap.timeline()
-      .to(o, { v: 100, duration: .25, ease: 'power2.out', onUpdate: () => { n.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
-      .to(pre, { opacity: 0, duration: .3, ease: 'power2.out' })
+      .to(o, { v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: () => { n.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
+      .to(pre.children, { y: -40, opacity: 0, duration: .35, stagger: .05, ease: 'power2.in' })
+      .to(pre, { clipPath: 'inset(0% 0% 100% 0%)', duration: .85, ease: 'power4.inOut' }, '-=.15')
       .call(() => { pre.style.display = 'none'; pre.remove(); })
-      .from(this.$$('.hero-copy > *'), { y: 20, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' }, '-=.2')
-      .fromTo(this.fly, { k: .65 }, { k: 1, duration: .75, ease: 'power3.out' }, '<-.1');
-    this.fly.k = .65;
+      .from(this.$$('.hero-copy > *'), { y: 46, opacity: 0, duration: 1.1, stagger: .1, ease: 'power3.out' }, '-=.6')
+      .fromTo(this.fly, { k: 0 }, { k: 1, duration: 2.2, ease: 'power3.out' }, '<-.35');
+    this.fly.k = 0;
   }
 
-  embers(gsap, still, mobile) {
+  embers(gsap, still) {
     const cv = this.$('#embers'), g = cv.getContext('2d');
-    const W = this.w, H = this.h, d = 1;
+    const W = this.w, H = this.h, d = Math.min(window.devicePixelRatio || 1, 1.5);
     cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     const sp = document.createElement('canvas'); sp.width = sp.height = 64;
     const s = sp.getContext('2d'), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(255,236,202,1)'); gr.addColorStop(.18, 'rgba(229,207,169,.75)'); gr.addColorStop(.5, 'rgba(198,167,123,.16)'); gr.addColorStop(1, 'rgba(198,167,123,0)');
     s.fillStyle = gr; s.fillRect(0, 0, 64, 64);
-    const R = Math.random, n = mobile ? 22 : 28;
+    const R = Math.random, n = Math.round(Math.min(120, Math.max(46, W * H / 11500)));
     const P = Array.from({ length: n }, () => { const z = R(); return { x: R() * W, y: R() * H, z, r: 1.6 + z * z * 9 + (R() > .95 ? 12 : 0), v: 7 + z * 24, p: R() * 6.3, w: .4 + R() * .9, a: .18 + R() * .5, dx: 0, dy: 0 }; });
-    if (still) {
-      g.clearRect(0, 0, W, H);
-      for (const q of P) { g.globalAlpha = q.a * .65 * (q.r > 12 ? .35 : 1); g.drawImage(sp, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); }
-      g.globalAlpha = 1; this.embersTick = null; return;
-    }
-    let ls = window.scrollY || 0, lastE = 0;
+    let ls = window.scrollY || 0;
     this.embersTick = (t, dt) => {
-      if (t - lastE < 0.04) return; lastE = t;
       const k = Math.min(dt, 50) / 1000, sy = window.scrollY || 0, ds = Math.max(-60, Math.min(60, sy - ls)); ls = sy;
       const m = this.mouse;
-      g.clearRect(0, 0, W, H);
+      g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
       for (const q of P) {
         q.y -= q.v * k + ds * (.05 + q.z * .22);
         q.x += Math.sin(t * q.w + q.p) * 9 * k + m.x * q.z * 5 * k;
@@ -217,99 +180,68 @@ class Site extends View {
     };
   }
 
-  hero(gsap, ST, still, mobile) {
+  hero(gsap, ST, still) {
     const tilt = this.$('.duo-tilt'), duo = this.$$('.duo .b3'), faces = duo.map((b) => b.querySelector('.face')), stage = this.$('.stage3d'), hero = this.$('#hero'), ghost = this.$('.ghost');
     /* phase, x-radius, y-offset, size, speed, blur, spin */
     const B = [[.4, .60, .30, .30, .16, 0, 1], [2.1, .56, -.34, .20, -.13, 1.2, -1], [3.5, .56, -.36, .17, .19, 0, 1], [5.0, .50, -.12, .13, -.21, 2.6, 1], [1.2, .78, .44, .40, .10, 7, -1]];
     const els = this.$$('.hb'), st = { k: 0 }, cur = { x: 0, y: 0 };
-    const W = stage.offsetWidth || (mobile ? this.w - 32 : 520);
-    const H = stage.offsetHeight || (mobile ? 260 : 540);
-    const S = Math.min(W, H * 1.05);
-    const sizes = B.map((row) => Math.round(S * row[3] * (mobile ? .78 : 1)));
-    let on = true, uspOn = false;
-    els.forEach((e, i) => {
-      e.style.width = sizes[i] + 'px';
-      e.style.filter = 'none';
-      if (mobile && i >= 3) e.style.display = 'none';
-    });
-    if (mobile && 'IntersectionObserver' in window) {
-      if (this.heroIO) this.heroIO.disconnect();
-      const io = new IntersectionObserver((ents) => { on = ents[0].isIntersecting; }, { rootMargin: '80px' });
-      io.observe(hero);
-      this.heroIO = io;
-    }
+    let on = true;
+    els.forEach((e, i) => { e.style.filter = B[i][5] ? `blur(${B[i][5]}px)` : 'none'; });
     if (!still) {
       gsap.to(st, { k: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .65, onToggle: (s) => { on = s.isActive || s.progress < 1; } } });
       gsap.to(ghost, { xPercent: -8, scale: 1.12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .65 } });
-      this.$$('.pbag').forEach((b, i) => gsap.fromTo(b, { scale: .78, rotation: i ? 10 : -10 }, { scale: 1.02, rotation: 0, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top 92%', end: 'center 52%', scrub: .55 } }));
-      gsap.fromTo(this.$('.kimg'), { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.look', start: 'top bottom', end: 'bottom top', scrub: .55 } });
+      this.$$('.pbag').forEach((b, i) => gsap.fromTo(b, { scale: .72, rotation: i ? 14 : -14 }, { scale: 1.04, rotation: 0, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top 92%', end: 'center 52%', scrub: .65 } }));
+      gsap.fromTo(this.$('.kimg'), { yPercent: -9 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.look', start: 'top bottom', end: 'bottom top', scrub: .65 } });
     }
-    const env = this.$('.env-tilt'), uspSec = this.$('#usp');
-    if (uspSec && 'IntersectionObserver' in window) {
-      this.uspIO = new IntersectionObserver((ents) => { uspOn = ents[0].isIntersecting; }, { rootMargin: '120px' });
-      this.uspIO.observe(uspSec);
-    }
-    if (mobile && env) env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateX(6deg)`;
+    const env = this.$('.env-tilt');
     let t0 = null;
-    const activeCount = mobile ? 3 : els.length;
-    const renderHero = (t) => {
-      if (!mobile) {
-        cur.x += (this.mouse.x - cur.x) * .07; cur.y += (this.mouse.y - cur.y) * .07;
-        if (uspOn && env) env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateY(${(cur.x * 9).toFixed(1)}deg) rotateX(${(6 - cur.y * 5).toFixed(1)}deg)`;
-        if (!on) return;
-        tilt.style.transform = `rotateY(${cur.x * 14}deg) rotateX(${-cur.y * 10}deg)`;
-      } else {
-        if (uspOn && env) env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateX(6deg)`;
-        if (!on) return;
-      }
-      const k = st.k, e = k * k * (3 - 2 * k);
+    this.heroTick = (t) => {
+      if (t0 === null) t0 = t; t -= t0;
+      cur.x += (this.mouse.x - cur.x) * .07; cur.y += (this.mouse.y - cur.y) * .07;
+      env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateY(${cur.x * 11}deg) rotateX(${8 - cur.y * 7}deg)`;
+      if (!on) return;
+      tilt.style.transform = `rotateY(${cur.x * 14}deg) rotateX(${-cur.y * 10}deg)`;
+      const W = stage.offsetWidth, H = stage.offsetHeight, S = Math.min(W, H * 1.05), k = st.k, e = k * k * (3 - 2 * k);
+      /* the duet: the two bags circle each other in 3D, taking the front in turns */
       const T = 6.4, n = Math.floor(t / T), u = Math.max(0, (t / T - n - .52) / .48), turn = n + u * u * u * (u * (6 * u - 15) + 10), miss = 1 - this.fly.k;
-      const spreadX = Math.min(S * (mobile ? .33 : .27), W * (mobile ? .24 : .25));
       duo.forEach((b, i) => {
         const a = .56 + Math.PI * (turn + i), c = Math.cos(a), z = Math.sin(a), side = i ? -1 : 1;
-        const bx = c * spreadX * (1 + e * 1.3) + side * miss * W * .9;
-        const by = Math.sin(t * .8 + i * 2.4) * (mobile ? 6 : 11) - z * 5 + miss * H * .35 + e * H * .16;
-        const ry = -c * (mobile ? 12 : 20) + Math.sin(t * .55 + i * 1.9) * (mobile ? 4 : 9) + side * (miss * 400 + e * 80);
-        const tz = mobile ? z * 60 : z * 170 - e * 160;
-        b.style.transform = `translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,${tz.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${(c * 2.4).toFixed(1)}deg)`;
-        faces[i].style.opacity = (.86 + z * .22).toFixed(2);
+        const bx = c * Math.min(S * .27, W * .25) * (1 + e * 1.3) + side * miss * W * .9;
+        const by = Math.sin(t * .8 + i * 2.4) * 11 - z * 6 + miss * H * .35 + e * H * .16;
+        const ry = -c * 20 + Math.sin(t * .55 + i * 1.9) * 9 + side * (miss * 400 + e * 80);
+        b.style.transform = `translate3d(${bx}px,${by}px,${z * 170 - e * 160}px) rotateY(${ry}deg) rotateX(${Math.sin(t * .5 + i) * 3}deg) rotateZ(${c * 2.6 + Math.sin(t * .4 + i) * 1.6}deg)`;
+        faces[i].style.opacity = .86 + z * .25; /* the rear bag falls into shade */
       });
-      for (let i = 0; i < activeCount; i++) {
-        const el = els[i], [ph, rx, oy, sz, sp, , spin] = B[i], a = ph + t * sp * 2;
-        const depth = Math.sin(a), size = sizes[i], out = 1 + e * 2.4;
-        const x = Math.cos(a) * rx * S * .94 * out + (mobile ? 0 : cur.x * (14 + sz * 90));
-        const y = (oy + depth * .13) * H * out + (mobile ? 0 : cur.y * (10 + sz * 60)) + e * H * .12;
-        el.style.zIndex = i === 4 || (i === 0 && depth > 0) ? 4 : 2;
-        el.style.opacity = (Math.max(0, 1 - Math.max(0, k - .45) * 2.2) * (i === 4 ? .8 : .78 + depth * .22)).toFixed(2);
-        el.style.transform = `translate3d(${(x - size / 2).toFixed(1)}px,${(y - size / 2).toFixed(1)}px,0) rotate(${(spin * (t * 11 + i * 70 + e * 320)).toFixed(1)}deg) scale(${(1 + depth * .14 + e * .5).toFixed(3)})`;
-      }
+      els.forEach((el, i) => {
+        const [ph, rx, oy, sz, sp, , spin] = B[i], a = ph + t * sp * 2;
+        const depth = Math.sin(a), size = S * sz, out = 1 + e * 2.4;
+        const x = Math.cos(a) * rx * S * .94 * out + cur.x * (14 + sz * 90);
+        const y = (oy + depth * .13) * H * out + cur.y * (10 + sz * 60) + e * H * .12;
+        el.style.width = size + 'px';
+        el.style.zIndex = i === 4 || (i === 0 && depth > 0) ? 4 : 2; /* mid-height beans stay behind the label */
+        el.style.opacity = Math.max(0, 1 - Math.max(0, k - .45) * 2.2) * (i === 4 ? .8 : .78 + depth * .22);
+        el.style.transform = `translate3d(${x - size / 2}px,${y - size / 2}px,0) rotate(${spin * (t * 11 + i * 70 + e * 320)}deg) scale(${1 + depth * .16 + e * .5})`;
+      });
     };
-    if (still) { renderHero(0); return; }
-    renderHero(0);
-    this.heroTick = (t) => { if (t0 === null) t0 = t; renderHero(t - t0); };
   }
 
   story(gsap) {
     this.$$('.story-text').forEach((p) => {
-      gsap.fromTo(p.querySelectorAll('.story-word'), { opacity: .34 }, { opacity: 1, stagger: .5, duration: 1, ease: 'none', scrollTrigger: { trigger: this.$('.story-box'), start: 'top 82%', end: 'bottom 58%', scrub: .35 } });
+      gsap.fromTo(p.querySelectorAll('.story-word'), { opacity: .16 }, { opacity: 1, stagger: .5, duration: 1, ease: 'none', scrollTrigger: { trigger: this.$('.story-box'), start: 'top 74%', end: 'bottom 52%', scrub: .4 } });
     });
   }
 
-  reveals(gsap, mobile) {
-    const dy = mobile ? 24 : 44, dur = mobile ? .52 : .88, stg = mobile ? .05 : .08, st = mobile ? 'top 95%' : 'top 84%';
-    const up = (els, trg) => {
-      if (!trg || !els || !els.length) return;
-      gsap.from(els, { y: dy, opacity: 0, duration: dur, stagger: stg, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: trg, start: st, once: true, fastScrollEnd: true } });
-    };
+  reveals(gsap) {
+    const up = (els, trg) => gsap.from(els, { y: 54, opacity: 0, duration: 1.15, stagger: .09, ease: 'power3.out', scrollTrigger: { trigger: trg, start: 'top 80%', once: true } });
     this.$$('.rv-g').forEach((g) => up(g.children, g));
     up(this.$$('.facts > div'), this.$('.facts'));
-    up(this.$$('.gh'), this.$('.gh'));
+    up(this.$$('.gh > span > *, .gh'), this.$('.gh'));
     up(this.$$('.utext h2'), this.$('.utext'));
-    gsap.from(this.$('.mono'), { scale: .86, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.mono', start: 'top 100%', end: 'top 68%', scrub: .45 } });
+    gsap.from(this.$('.mono'), { scale: .8, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.mono', start: 'top 100%', end: 'top 62%', scrub: .65 } });
   }
 
   /* Section 4: the envelope opens, the card rises out, then everything seals again. */
-  envelope(gsap, ST, still, mobile) {
+  envelope(gsap, ST, still) {
     const env = this.$('.env'), flap = this.$('.e-flap'), card = this.$('.e-card'), seal = this.$('#usp .seal'), lines = this.$$('.uline');
     const s = { f: 0, y: 0, z: 0, r: 0, up: 0, ry: 0, k: 1, sh: -60 };
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, paused: still });
@@ -318,7 +250,6 @@ class Site extends View {
       flap.style.transform = `translateZ(${20 - s.f * 19}px) rotateX(${s.f * 180}deg)`;
       card.style.transform = `translate3d(0,${s.y * h}px,${7 + s.z}px) rotateY(${s.ry}deg) rotateZ(${s.r}deg) scale(${1 + s.z / 900})`;
       this.envY = s.up * h;
-      if (mobile) { const et = this.$('.env-tilt'); if (et) et.style.transform = `translate3d(0,${this.envY.toFixed(1)}px,0) rotateX(6deg)`; }
       seal.style.transform = `translateZ(5px) scale(${s.k})`;
     };
     if (!still) gsap.set(lines, { opacity: .28 });
@@ -338,7 +269,7 @@ class Site extends View {
     if (still) tl.time(6.6);
     else {
       tl.eventCallback('onUpdate', draw);
-      ST.create({ trigger: '.ustage', start: 'top top', end: mobile ? '+=1300' : '+=1900', pin: true, scrub: mobile ? .35 : .45, animation: tl, anticipatePin: 1, fastScrollEnd: true, refreshPriority: 2 });
+      ST.create({ trigger: '.ustage', start: 'top top', end: '+=3400', pin: true, scrub: .65, animation: tl, anticipatePin: 1, refreshPriority: 2 });
     }
     draw();
   }
@@ -377,7 +308,7 @@ class Site extends View {
         b.vy += G * k; b.y += b.vy * k; b.x += b.vx * k; b.a += b.va * k; b.o = Math.min(1, b.o + k * 5);
         if (b.i === 1 && b.y > cut) {
           flash = 1;
-          for (let n = 0; n < 12; n++) dust.push({ x: b.x + (R() - .5) * b.s, y: cut + R() * 8, vx: (R() - .5) * 170, vy: -50 + R() * 190, s: 1.2 + R() * 2.9, c: tones[(R() * 5) | 0], e: p.y + p.h * (.16 + R() * .24), hot: R() > .9 });
+          for (let n = 0; n < 30; n++) dust.push({ x: b.x + (R() - .5) * b.s, y: cut + R() * 8, vx: (R() - .5) * 170, vy: -50 + R() * 190, s: 1.2 + R() * 2.9, c: tones[(R() * 5) | 0], e: p.y + p.h * (.16 + R() * .24), hot: R() > .9 });
           return false;
         }
         if (b.y > end - 70) b.o = Math.max(0, (end - b.y) / 70);
@@ -406,19 +337,17 @@ class Site extends View {
       dust.forEach((q) => { g.globalAlpha = q.hot ? 1 : .95; g.fillStyle = q.hot ? '#F0C88E' : q.c; g.fillRect(q.x, q.y, q.s, q.s); });
       burr(t, true); g.globalAlpha = 1;
     };
-    let lastG = 0;
     this.grindTick = (t, dt) => {
       if (!on) return;
-      if (!still && t - lastG < 0.032) return; lastG = t;
       if (!sprites && !raster()) return;
-      if (!geo) measure();
-      if (still) { for (let i = 0; i < 70; i++) step(.03, i * .03); paint(1); on = false; return; }
+      measure();
+      if (still) { for (let i = 0; i < 90; i++) step(.03, i * .03); paint(1); on = false; return; }
       step(Math.min(dt, 40) / 1000, t); paint(t);
     };
     if (!still) {
       ST.create({ trigger: sec, start: 'top 90%', end: 'bottom 5%', onToggle: (s) => { on = s.isActive; } });
       const out = small ? 60 : 190, dirs = cols.map((c) => Math.sign(c.offsetLeft + c.offsetWidth / 2 - c.parentElement.offsetWidth / 2) || 1);
-      cols.forEach((c, i) => small ? gsap.from(c, { y: 32, opacity: 0, duration: .55, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: c, start: 'top 94%', once: true, fastScrollEnd: true } }) : gsap.from(c, { x: dirs[i] * out, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: '.split', start: 'top 92%', end: 'top 48%', scrub: .5 } }));
+      cols.forEach((c, i) => gsap.from(c, { x: small ? 0 : dirs[i] * out, y: small ? 60 : 0, opacity: 0, ease: 'power2.out', scrollTrigger: { trigger: small ? c : '.split', start: 'top 96%', end: 'top 46%', scrub: .65 } }));
     }
   }
 
@@ -449,47 +378,9 @@ class Site extends View {
       toggleLang: () => this.setState({ lang: ar ? 'en' : 'ar' }),
       menuOpen: s.menu, menuCls: 'mobile-menu' + (s.menu ? ' on' : ''), toggleMenu: set({ menu: !s.menu }),
       go: (e) => {
-        const link = e.currentTarget || (e.target && e.target.closest && e.target.closest('a[href^="#"]'));
-        const id = link && link.getAttribute('href');
-        const el = id && this.$(id);
-        if (!el) return;
-        e.preventDefault();
-        const mob = this.isMobile();
-        const off = (id === '#roast' || id === '#usp') ? 0 : (mob ? 76 : 24);
-        const scrollNow = () => {
-          const curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-          const top = id === '#hero' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + curY - off));
-          if (this.scrollTw) { this.scrollTw.kill(); this.scrollTw = null; }
-          if (mob || this.isStatic() || !window.gsap) {
-            window.scrollTo(0, top);
-            document.documentElement.scrollTop = top;
-            document.body.scrollTop = top;
-            if (window.ScrollTrigger) {
-              window.ScrollTrigger.update();
-              setTimeout(() => { window.ScrollTrigger.update(); }, 90);
-            }
-          } else {
-            const sc = { y: curY };
-            const cancel = () => { if (this.scrollTw) { this.scrollTw.kill(); this.scrollTw = null; } };
-            window.addEventListener('wheel', cancel, { once: true, passive: true });
-            window.addEventListener('touchstart', cancel, { once: true, passive: true });
-            const dist = Math.abs(top - curY);
-            const dur = Math.min(0.85, Math.max(0.32, dist / 4500));
-            this.scrollTw = window.gsap.to(sc, {
-              y: top, duration: dur, ease: 'power3.out',
-              onUpdate: () => { window.scrollTo(0, sc.y); document.documentElement.scrollTop = sc.y; },
-              onComplete: () => {
-                this.scrollTw = null;
-                window.removeEventListener('wheel', cancel);
-                window.removeEventListener('touchstart', cancel);
-                const t2 = id === '#hero' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off));
-                if (Math.abs(t2 - (window.scrollY || 0)) > 6) { window.scrollTo(0, t2); document.documentElement.scrollTop = t2; }
-              }
-            });
-          }
-        };
-        if (this.state.menu) this.setState({ menu: false }, () => requestAnimationFrame(scrollNow));
-        else scrollNow();
+        const id = e.currentTarget.getAttribute('href'), el = this.$(id); if (!el) return;
+        e.preventDefault(); this.setState({ menu: false });
+        window.scrollTo({ top: id === '#hero' ? 0 : el.getBoundingClientRect().top + (window.scrollY || 0) - (id === '#roast' ? 0 : 20), behavior: 'smooth' });
       },
       t: {
         navLabel: T('التنقل الرئيسي', 'Main'), menu: T('القائمة', 'Menu'), close: T('إغلاق', 'Close'), cart: T('السلة', 'Cart'), story: T('قصتي', 'My story'), grind: T('حبوب أو مطحون', 'Whole bean or ground'), roast: T('رحلة التحميص', 'The roast'),
