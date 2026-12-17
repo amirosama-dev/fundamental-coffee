@@ -108,6 +108,7 @@ class Site extends View {
     if (this.tick && window.gsap) window.gsap.ticker.remove(this.tick);
     if (this.ctx) this.ctx.revert();
     if (this.heroIO) { this.heroIO.disconnect(); this.heroIO = null; }
+    if (this.uspIO) { this.uspIO.disconnect(); this.uspIO = null; }
     this.ctx = this.tick = this.ringTo = null;
   }
 
@@ -172,36 +173,37 @@ class Site extends View {
     const pre = this.$('.pre'), n = this.$('.pre-n'), o = { v: 0 };
     if (!pre) return;
     pre.style.animation = 'none';
+    pre.style.pointerEvents = 'none';
     gsap.timeline()
-      .to(o, { v: 100, duration: .48, ease: 'power2.inOut', onUpdate: () => { n.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
-      .to(pre.children, { y: -24, opacity: 0, duration: .2, stagger: .03, ease: 'power2.in' })
-      .to(pre, { clipPath: 'inset(0% 0% 100% 0%)', duration: .48, ease: 'power4.inOut' }, '-=.1')
+      .to(o, { v: 100, duration: .25, ease: 'power2.out', onUpdate: () => { n.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
+      .to(pre, { opacity: 0, duration: .3, ease: 'power2.out' })
       .call(() => { pre.style.display = 'none'; pre.remove(); })
-      .from(this.$$('.hero-copy > *'), { y: 30, opacity: 0, duration: .7, stagger: .07, ease: 'power3.out' }, '-=.32')
-      .fromTo(this.fly, { k: .35 }, { k: 1, duration: 1.15, ease: 'power3.out' }, '<-.2');
-    this.fly.k = .35;
+      .from(this.$$('.hero-copy > *'), { y: 20, opacity: 0, duration: .5, stagger: .05, ease: 'power3.out' }, '-=.2')
+      .fromTo(this.fly, { k: .65 }, { k: 1, duration: .75, ease: 'power3.out' }, '<-.1');
+    this.fly.k = .65;
   }
 
   embers(gsap, still, mobile) {
     const cv = this.$('#embers'), g = cv.getContext('2d');
-    const W = this.w, H = this.h, d = mobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    const W = this.w, H = this.h, d = 1;
     cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     const sp = document.createElement('canvas'); sp.width = sp.height = 64;
     const s = sp.getContext('2d'), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32);
     gr.addColorStop(0, 'rgba(255,236,202,1)'); gr.addColorStop(.18, 'rgba(229,207,169,.75)'); gr.addColorStop(.5, 'rgba(198,167,123,.16)'); gr.addColorStop(1, 'rgba(198,167,123,0)');
     s.fillStyle = gr; s.fillRect(0, 0, 64, 64);
-    const R = Math.random, n = mobile ? 24 : Math.round(Math.min(72, Math.max(36, W * H / 16000)));
+    const R = Math.random, n = mobile ? 22 : 28;
     const P = Array.from({ length: n }, () => { const z = R(); return { x: R() * W, y: R() * H, z, r: 1.6 + z * z * 9 + (R() > .95 ? 12 : 0), v: 7 + z * 24, p: R() * 6.3, w: .4 + R() * .9, a: .18 + R() * .5, dx: 0, dy: 0 }; });
     if (still || mobile) {
-      g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+      g.clearRect(0, 0, W, H);
       for (const q of P) { g.globalAlpha = q.a * .65 * (q.r > 12 ? .35 : 1); g.drawImage(sp, q.x - q.r, q.y - q.r, q.r * 2, q.r * 2); }
       g.globalAlpha = 1; this.embersTick = null; return;
     }
-    let ls = window.scrollY || 0;
+    let ls = window.scrollY || 0, lastE = 0;
     this.embersTick = (t, dt) => {
+      if (t - lastE < 0.04) return; lastE = t;
       const k = Math.min(dt, 50) / 1000, sy = window.scrollY || 0, ds = Math.max(-60, Math.min(60, sy - ls)); ls = sy;
       const m = this.mouse;
-      g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+      g.clearRect(0, 0, W, H);
       for (const q of P) {
         q.y -= q.v * k + ds * (.05 + q.z * .22);
         q.x += Math.sin(t * q.w + q.p) * 9 * k + m.x * q.z * 5 * k;
@@ -225,10 +227,10 @@ class Site extends View {
     const H = stage.offsetHeight || (mobile ? 260 : 540);
     const S = Math.min(W, H * 1.05);
     const sizes = B.map((row) => Math.round(S * row[3] * (mobile ? .78 : 1)));
-    let on = true;
+    let on = true, uspOn = false;
     els.forEach((e, i) => {
       e.style.width = sizes[i] + 'px';
-      e.style.filter = (!mobile && B[i][5]) ? `blur(${B[i][5]}px)` : 'none';
+      e.style.filter = 'none';
       if (mobile && i >= 3) e.style.display = 'none';
     });
     if (mobile && 'IntersectionObserver' in window) {
@@ -243,14 +245,18 @@ class Site extends View {
       this.$$('.pbag').forEach((b, i) => gsap.fromTo(b, { scale: .78, rotation: i ? 10 : -10 }, { scale: 1.02, rotation: 0, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top 92%', end: 'center 52%', scrub: .55 } }));
       gsap.fromTo(this.$('.kimg'), { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.look', start: 'top bottom', end: 'bottom top', scrub: .55 } });
     }
-    const env = this.$('.env-tilt');
+    const env = this.$('.env-tilt'), uspSec = this.$('#usp');
+    if (!mobile && uspSec && 'IntersectionObserver' in window) {
+      this.uspIO = new IntersectionObserver((ents) => { uspOn = ents[0].isIntersecting; }, { rootMargin: '120px' });
+      this.uspIO.observe(uspSec);
+    }
     if (mobile && env) env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateX(6deg)`;
     let t0 = null;
     const activeCount = mobile ? 3 : els.length;
     const renderHero = (t) => {
       if (!mobile) {
         cur.x += (this.mouse.x - cur.x) * .07; cur.y += (this.mouse.y - cur.y) * .07;
-        env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateY(${cur.x * 11}deg) rotateX(${8 - cur.y * 7}deg)`;
+        if (uspOn && env) env.style.transform = `translate3d(0,${this.envY || 0}px,0) rotateY(${(cur.x * 9).toFixed(1)}deg) rotateX(${(6 - cur.y * 5).toFixed(1)}deg)`;
         if (!on) return;
         tilt.style.transform = `rotateY(${cur.x * 14}deg) rotateX(${-cur.y * 10}deg)`;
       } else if (!on) return;
@@ -325,7 +331,7 @@ class Site extends View {
     if (still) tl.time(6.6);
     else {
       tl.eventCallback('onUpdate', draw);
-      ST.create({ trigger: '.ustage', start: 'top top', end: '+=3400', pin: true, scrub: .65, animation: tl, anticipatePin: 1, refreshPriority: 2 });
+      ST.create({ trigger: '.ustage', start: 'top top', end: '+=1900', pin: true, scrub: .45, animation: tl, anticipatePin: 1, refreshPriority: 2 });
     }
     draw();
   }
@@ -364,7 +370,7 @@ class Site extends View {
         b.vy += G * k; b.y += b.vy * k; b.x += b.vx * k; b.a += b.va * k; b.o = Math.min(1, b.o + k * 5);
         if (b.i === 1 && b.y > cut) {
           flash = 1;
-          for (let n = 0; n < 30; n++) dust.push({ x: b.x + (R() - .5) * b.s, y: cut + R() * 8, vx: (R() - .5) * 170, vy: -50 + R() * 190, s: 1.2 + R() * 2.9, c: tones[(R() * 5) | 0], e: p.y + p.h * (.16 + R() * .24), hot: R() > .9 });
+          for (let n = 0; n < 12; n++) dust.push({ x: b.x + (R() - .5) * b.s, y: cut + R() * 8, vx: (R() - .5) * 170, vy: -50 + R() * 190, s: 1.2 + R() * 2.9, c: tones[(R() * 5) | 0], e: p.y + p.h * (.16 + R() * .24), hot: R() > .9 });
           return false;
         }
         if (b.y > end - 70) b.o = Math.max(0, (end - b.y) / 70);
@@ -393,8 +399,10 @@ class Site extends View {
       dust.forEach((q) => { g.globalAlpha = q.hot ? 1 : .95; g.fillStyle = q.hot ? '#F0C88E' : q.c; g.fillRect(q.x, q.y, q.s, q.s); });
       burr(t, true); g.globalAlpha = 1;
     };
+    let lastG = 0;
     this.grindTick = (t, dt) => {
       if (!on) return;
+      if (!still && t - lastG < 0.032) return; lastG = t;
       if (!sprites && !raster()) return;
       if (!geo) measure();
       if (still) { for (let i = 0; i < 70; i++) step(.03, i * .03); paint(1); on = false; return; }

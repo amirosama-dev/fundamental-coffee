@@ -1109,6 +1109,12 @@ h2 + p {
     padding: 0 26px;
   }
 }
+
+/* ROAST_DESK_PERF */
+
+#roast::after { display: none !important; }
+.actor img { filter: drop-shadow(0 16px 20px rgba(0,0,0,0.42)); will-change: transform; }
+.filmControls button, .chapters button { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 </style><div class="scope"><section id="roast" dir="ltr">
         <button hidden id="enableFilm" data-en="Enable and play the roast scene">
           فعّل الحركة وشغّل مشهد التحميص
@@ -1410,7 +1416,7 @@ h2 + p {
           seed = (seed * 16807) % 2147483647;
           return seed / 2147483647;
         }
-        for (let i = 0; i < 72; i++)
+        for (let i = 0; i < 24; i++)
           particles.push({
             x: random(),
             y: random(),
@@ -1437,6 +1443,7 @@ h2 + p {
             HIT_OUT + (d - HIT_IN - (HIT_OUT - HIT_IN) * SLOW) / TAIL,
           );
         };
+        let lastDust = 0;
         let nowPlaying = false,
           shown = 0,
           w = 0,
@@ -1536,12 +1543,7 @@ h2 + p {
             "%, " +
             (1 - close * 2) +
             "%,0)";
-          air.style.filter =
-            "saturate(" +
-            (1.03 + flow1 * 0.16 - flow2 * 0.39 + shoot * 0.19) +
-            ") brightness(" +
-            (1.04 - 0.12 * close + 0.12 * beat + hit * 0.6 + shoot * 0.08) +
-            ")";
+          /* filter skipped for 60fps compositing */
           title.style.opacity = entry * (1 - smooth(0.02, 0.13, p));
           title.style.transform = "translateY(" + p * 130 + "px)";
           const minutes = 9 * close + 7 * flow1 + 14 * flow2;
@@ -1631,11 +1633,7 @@ h2 + p {
                 : come *
                   (1 - smooth(0.73, 0.98, next)) *
                   (1 - lead * (1 - incoming) * 0.7);
-            el.style.filter =
-              "brightness(" +
-              (1.01 - 0.23 * lead + 0.21 * focus + 0.1 * i) +
-              ") drop-shadow(-3px -2px 3px #ffc47960) drop-shadow(10px 24px 20px #0009)" +
-              (blur > 0.8 ? " blur(" + blur.toFixed(1) + "px)" : "");
+            /* static CSS shadow only — avoids per-frame GPU filter thrashing */
             const opacity =
               smooth(0.12, 0.2, p) *
               (1 - smooth(0.028, 0.37, Math.abs(slide - i)));
@@ -1648,7 +1646,7 @@ h2 + p {
           const end = smooth(0.815, 0.93, p);
           badge.style.opacity = end;
           badge.style.transform = "translateY(" + (1 - end) * 24 + "px)";
-          dust(seconds, p);
+          if (seconds - lastDust > 0.05) { lastDust = seconds; dust(seconds, p); }
         }
         function setPlay(active) {
           nowPlaying = active;
@@ -1727,9 +1725,9 @@ h2 + p {
               end: () =>
                 "+=" +
                 Math.round(
-                  Math.max(innerWidth * 2.6, innerHeight * 3.15) * LENGTH,
+                  Math.max(innerWidth * 1.85, innerHeight * 2.2) * LENGTH,
                 ),
-              scrub: 1,
+              scrub: 0.55,
               pin: true,
               anticipatePin: 1,
               onRefresh: () => {
@@ -1779,7 +1777,7 @@ h2 + p {
               last = progress.p;
               entry = progress.entry;
               render(last, entry, seconds);
-            } else dust(seconds, last);
+            } else if (seconds - lastDust > 0.05) { lastDust = seconds; dust(seconds, last); }
           };
           gsap.ticker.add(tick);
           render(0, 0);
