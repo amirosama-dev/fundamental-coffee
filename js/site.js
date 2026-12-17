@@ -452,12 +452,29 @@ class Site extends View {
         const scrollNow = () => {
           const curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
           const top = id === '#hero' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + curY - off));
-          if (mob || this.isStatic()) {
+          if (this.scrollTw) { this.scrollTw.kill(); this.scrollTw = null; }
+          if (mob || this.isStatic() || !window.gsap) {
             window.scrollTo(0, top);
             document.documentElement.scrollTop = top;
             document.body.scrollTop = top;
           } else {
-            window.scrollTo({ top, behavior: 'smooth' });
+            const sc = { y: curY };
+            const cancel = () => { if (this.scrollTw) { this.scrollTw.kill(); this.scrollTw = null; } };
+            window.addEventListener('wheel', cancel, { once: true, passive: true });
+            window.addEventListener('touchstart', cancel, { once: true, passive: true });
+            const dist = Math.abs(top - curY);
+            const dur = Math.min(0.85, Math.max(0.32, dist / 4500));
+            this.scrollTw = window.gsap.to(sc, {
+              y: top, duration: dur, ease: 'power3.out',
+              onUpdate: () => { window.scrollTo(0, sc.y); document.documentElement.scrollTop = sc.y; },
+              onComplete: () => {
+                this.scrollTw = null;
+                window.removeEventListener('wheel', cancel);
+                window.removeEventListener('touchstart', cancel);
+                const t2 = id === '#hero' ? 0 : Math.max(0, Math.round(el.getBoundingClientRect().top + (window.scrollY || 0) - off));
+                if (Math.abs(t2 - (window.scrollY || 0)) > 6) { window.scrollTo(0, t2); document.documentElement.scrollTop = t2; }
+              }
+            });
           }
         };
         if (this.state.menu) this.setState({ menu: false }, () => requestAnimationFrame(scrollNow));

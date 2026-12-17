@@ -1325,7 +1325,12 @@ h2 + p {
             document.documentElement.scrollTop = top;
             document.body.scrollTop = top;
           } else {
-            section.scrollIntoView({ block: "start", behavior: "smooth" });
+            const curY = window.scrollY || document.documentElement.scrollTop || 0;
+            const top = Math.max(0, Math.round(section.getBoundingClientRect().top + curY - 24));
+            if (window.gsap) {
+              const sc = { y: curY };
+              window.gsap.to(sc, { y: top, duration: 0.7, ease: "power3.out", onUpdate: () => window.scrollTo(0, sc.y) });
+            } else window.scrollTo(0, top);
           }
         }
       };
