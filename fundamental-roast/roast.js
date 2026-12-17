@@ -250,7 +250,7 @@ h2 + p {
 
 #roast {
   overflow: hidden;
-  background: #e9e0cf;
+  background: #0d1820;
   position: relative;
   scroll-margin-top: calc(var(--head) * -0.76);
 }
@@ -1047,73 +1047,39 @@ h2 + p {
   }
 }
 
-@media (max-width: 860px), (pointer: coarse) {
-  #roast::after { display: none !important; }
-  .beanArt img { filter: none !important; }
-  .twins:before { filter: none !important; }
-  .twins .unit img { filter: none !important; }
-  .twins .depth { transition: none !important; }
-  #roast:not(.pinned) { scroll-margin-top: 72px; }
-  #roast:not(.pinned) .track article {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
-    padding: 48px 6vw;
-    gap: 24px;
-    text-align: center;
+@media (max-width: 860px) {
+  .scope { --head: 78px; }
+  .pinned .filmControls {
+    top: 82px !important;
   }
-  #roast:not(.pinned) .beanArt img {
-    height: min(56vw, 240px);
-    transform: rotate(12deg);
+  .pinned .finale {
+    padding: 96px 5vw 28px !important;
+    gap: 2.6svh !important;
+    justify-content: center !important;
   }
-  #roast:not(.pinned) .roastCopy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .pinned .finale .twins {
+    width: min(68vw, 34svh) !important;
+    margin: 0 auto !important;
   }
-  #roast:not(.pinned) .roastCopy h2,
-  #roast:not(.pinned) .roastCopy h2 em {
-    display: inline;
-    font-size: clamp(34px, 11vw, 52px);
-    line-height: 1.05;
+  .pinned .closing h2 {
+    font-size: clamp(26px, 7.6vw, 40px) !important;
+    line-height: 1.2 !important;
   }
-  #roast:not(.pinned) .roastCopy strong {
-    display: block;
-    margin-top: 10px;
-    font-size: 18px;
+  .pinned .closing em {
+    font-size: clamp(32px, 9.6vw, 50px) !important;
   }
-  #roast:not(.pinned) .roastCopy p {
-    margin: 10px auto 0;
-    font-size: 15px;
-    max-width: 34ch;
+  .pinned .meter {
+    bottom: 2.6svh !important;
   }
-  #roast:not(.pinned) .badge {
-    margin-top: 16px;
-    font-size: 12px;
-  }
-  #roast:not(.pinned) .finale {
-    padding: 54px 6vw 60px;
-    background: radial-gradient(ellipse 80% 50% at 50% 30%, #152b3b 0%, #091823 70%);
-    min-height: auto;
-  }
-  #roast:not(.pinned) .finale .twins {
-    width: min(76vw, 310px);
-    margin: 0 auto 22px;
-  }
-  #roast:not(.pinned) .closing h2 {
-    font-size: clamp(28px, 8.6vw, 42px);
-    line-height: 1.25;
-  }
-  #roast:not(.pinned) .closing .cta {
-    margin-top: 20px;
-    min-height: 48px;
-    padding: 0 26px;
+  .pinned .roastCopy {
+    top: 56% !important;
   }
 }
 
 /* ROAST_DESK_PERF */
 
 #roast::after { display: none !important; }
-.actor img { filter: drop-shadow(0 16px 20px rgba(0,0,0,0.42)); will-change: transform; }
+.actor img { filter: drop-shadow(0 14px 16px rgba(0,0,0,0.4)); will-change: transform; }
 .filmControls button, .chapters button { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 </style><div class="scope"><section id="roast" dir="ltr">
         <button hidden id="enableFilm" data-en="Enable and play the roast scene">
@@ -1140,7 +1106,7 @@ h2 + p {
         </div>
         <div class="track" dir="ltr">
           <article>
-            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_blonde.webp" alt="Blonde" /></div>
+            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_blonde.webp" alt="Blonde" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 01 / 03</div>
               <h2 dir="ltr">Blonde <em>Roast</em></h2>
@@ -1151,7 +1117,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_medium.webp" alt="Medium" /></div>
+            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_medium.webp" alt="Medium" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 02 / 03</div>
               <h2 dir="ltr">Medium <em>Roast</em></h2>
@@ -1162,7 +1128,7 @@ h2 + p {
             </div>
           </article>
           <article>
-            <div class="beanArt"><img loading="lazy" decoding="async" src="ASSET_BASEimages/bean_dark.webp" alt="Dark" /></div>
+            <div class="beanArt"><img decoding="async" src="ASSET_BASEimages/bean_dark.webp" alt="Dark" /></div>
             <div class="roastCopy" dir="rtl">
               <div class="eyebrow" dir="ltr">04 / Roast craft &nbsp; · &nbsp; 03 / 03</div>
               <h2 dir="ltr">Dark <em>Roast</em></h2>
@@ -1181,12 +1147,12 @@ h2 + p {
           <div class="twins lastPair" aria-label="Egyptian Espresso & Blonde Roast" dir="ltr">
             <div class="unit blonde">
               <div class="depth">
-                <img src="ASSET_BASEimages/blonde.webp" alt="Blonde Roast" loading="lazy" decoding="async" />
+                <img src="ASSET_BASEimages/blonde.webp" alt="Blonde Roast" decoding="async" />
               </div>
             </div>
             <div class="unit pouch">
               <div class="depth">
-                <img src="ASSET_BASEimages/pouch.webp" alt="Egyptian Espresso" loading="lazy" decoding="async" />
+                <img src="ASSET_BASEimages/pouch.webp" alt="Egyptian Espresso" decoding="async" />
               </div>
             </div>
           </div>
@@ -1362,7 +1328,7 @@ h2 + p {
             (loading ||= engine()),
             ...all("img").map((im) => im.decode().catch(() => {})),
           ]);
-          await document.fonts.ready;
+          await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]);
           if (signal.aborted) return;
           media = window.gsap.matchMedia();
           initFilm(window.gsap, window.ScrollTrigger, media);
@@ -1379,7 +1345,7 @@ h2 + p {
       if (reduced) {
         enable.hidden = false;
         enable.onclick = () => start(true);
-      } else if (!isMobile) {
+      } else {
         start();
       }
 
@@ -1455,8 +1421,10 @@ h2 + p {
           h = 0,
           vertical = false;
         function resize() {
-          w = stage.clientWidth;
-          h = stage.clientHeight;
+          const nw = stage.clientWidth, nh = stage.clientHeight;
+          if (w && nw === w && nw < 860 && Math.abs(nh - h) < 150) return;
+          w = nw;
+          h = nh;
           vertical = w < 768;
           canvas.width = w;
           canvas.height = h;
@@ -1697,14 +1665,24 @@ h2 + p {
         chapters.forEach((btn, i) => {
           btn.setAttribute("aria-label", labels[i] + " Roast");
           btn.onclick = () => {
-            if (journey)
-              scrollTo({
-                top:
-                  journey.start +
-                  ((journey.end - journey.start) * Number(btn.dataset.time)) /
-                    LENGTH,
-                behavior: "smooth",
+            if (!journey) return;
+            const targetY = Math.round(
+              journey.start +
+                ((journey.end - journey.start) * Number(btn.dataset.time)) /
+                  LENGTH,
+            );
+            if (isMobile || !window.gsap) {
+              window.scrollTo(0, targetY);
+              ScrollTrigger.update();
+            } else {
+              const sc = { y: window.scrollY || 0 };
+              window.gsap.to(sc, {
+                y: targetY,
+                duration: 0.65,
+                ease: "power3.out",
+                onUpdate: () => window.scrollTo(0, sc.y),
               });
+            }
           };
         });
         media.add("(min-height: 420px)", () => {
@@ -1730,7 +1708,7 @@ h2 + p {
               end: () =>
                 "+=" +
                 Math.round(
-                  Math.max(innerWidth * 1.85, innerHeight * 2.2) * LENGTH,
+                  (innerWidth < 768 ? innerHeight * 1.45 : Math.max(innerWidth * 1.85, innerHeight * 2.2)) * LENGTH,
                 ),
               scrub: 0.55,
               pin: true,
